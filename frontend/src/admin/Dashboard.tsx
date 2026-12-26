@@ -45,13 +45,13 @@ export default function Dashboard() {
         <Panel>
           <div className="flex flex-wrap items-end justify-between gap-4 px-5 pt-5">
             <div><p className="font-semibold">Revenue, last {data.days} days</p><p className="mt-1 text-[2.5rem] leading-none font-[820] tracking-[-0.03em] tabular-nums">{show(t.revenue)}</p><p className="mt-2"><Change now={Number(t.revenue)} before={Number(p.revenue)} days={data.days} /></p></div>
-            <dl className="flex gap-8 text-right"><div><dt className="muted text-sm">Average order</dt><dd className="text-lg font-bold tabular-nums">{show(t.average_order)}</dd></div><div><dt className="muted text-sm">All time</dt><dd className="text-lg font-bold tabular-nums">{show(data.all_time.revenue)}</dd></div></dl>
+            <dl className="flex gap-8 sm:text-right"><div><dt className="muted text-sm">Average order</dt><dd className="text-lg font-bold tabular-nums">{show(t.average_order)}</dd></div><div><dt className="muted text-sm">All time</dt><dd className="text-lg font-bold tabular-nums">{show(data.all_time.revenue)}</dd></div></dl>
           </div>
-          <div className="p-5"><Chart kind="line" label="Revenue per day" show={(v) => show(v)} points={data.series.map((d) => ({ day: d.day, value: Number(d.revenue) }))} /></div>
+          <div className="p-5">{Number(t.revenue) > 0 ? <Chart kind="line" label="Revenue per day" show={(v) => show(v)} points={data.series.map((d) => ({ day: d.day, value: Number(d.revenue) }))} /> : <Nothing>No paid orders in this period. Each one is counted here once its payment is confirmed.</Nothing>}</div>
         </Panel>
         <Panel className="flex flex-col">
           <dl className="grid grid-cols-3 gap-y-4 px-5 pt-5 sm:grid-cols-5 xl:grid-cols-3">{counts.map(([name, value, link]) => <div key={name}><dt className="muted text-sm">{name}</dt><dd className="text-2xl font-[780] tabular-nums"><Link to={link} className="hover:underline">{value}</Link></dd></div>)}<div><dt className="muted text-sm">All customers</dt><dd className="text-2xl font-[780] tabular-nums">{data.customers}</dd></div></dl>
-          <div className="mt-auto p-5"><p className="mb-2 font-semibold">Orders per day</p><Chart kind="bar" label="Orders per day" show={(v) => `${v} ${v === 1 ? "order" : "orders"}`} points={data.series.map((d) => ({ day: d.day, value: d.orders }))} /></div>
+          <div className="mt-auto p-5"><p className="mb-2 font-semibold">Orders per day</p>{t.orders > 0 ? <Chart kind="bar" label="Orders per day" show={(v) => `${v} ${v === 1 ? "order" : "orders"}`} points={data.series.map((d) => ({ day: d.day, value: d.orders }))} /> : <p className="muted">No orders in this period.</p>}</div>
         </Panel>
         <Panel title="Latest orders" action={<Link to="/admin/orders" className="link font-medium">All orders</Link>}>
           {recent && !recent.count ? <Nothing>No orders yet. They will appear here the moment they come in.</Nothing> : <div className="pt-2"><OrderTable rows={recent?.results ?? []} /></div>}
