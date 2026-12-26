@@ -18,7 +18,7 @@ export default function CartPage() {
   const short = Number(cart.minimum_gap) > 0;
   const blocked = short || !taking_orders || cart.lines.some((l) => l.issue) || !!cart.coupon?.issue;
   return (
-    <div className="wrap pt-[calc(var(--bar)+3rem)] pb-[var(--section)]">
+    <div className="wrap pt-[calc(var(--head)+3rem)] pb-[var(--section)]">
       <Rise text={cart.lines.length ? "Your basket" : "Your basket is empty"} as="h1" className="display display-xl" now />
       {!cart.lines.length ? <Link to="/menu" className="btn mt-9">Open the menu</Link> : (
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-20">

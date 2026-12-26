@@ -31,7 +31,7 @@ export default function OrderPage() {
   const owes = order.payment_method === "online" && order.payment_status !== "paid" && order.payment_status !== "refunded" && order.status !== "cancelled";
   const title = order.status === "cancelled" ? "This order was cancelled." : order.status === "completed" ? "Hope it hit the spot." : owes ? "One step left: payment." : `Thank you, ${order.customer_name.split(" ")[0]}.`;
   return (
-    <div className="wrap pt-[calc(var(--bar)+3rem)] pb-[var(--section)]">
+    <div className="wrap pt-[calc(var(--head)+3rem)] pb-[var(--section)]">
       <h1 className="display display-xl max-w-5xl">{title}</h1>
       {owes && (
         <div className="notice notice-warn mt-8 flex max-w-2xl flex-wrap items-center justify-between gap-4 !p-5 text-lg">

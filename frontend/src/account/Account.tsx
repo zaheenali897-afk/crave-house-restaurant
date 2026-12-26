@@ -23,7 +23,7 @@ export default function Account() {
   usePageMeta(`Your account | ${site.site_name}`);
   const leave = async () => { const session = await post<Session>("auth/logout/"); go("/", { replace: true }); await change(session); };
   return (
-    <div className="wrap min-h-screen pt-[calc(var(--bar)+3rem)] pb-[var(--section)]">
+    <div className="wrap min-h-screen pt-[calc(var(--head)+3rem)] pb-[var(--section)]">
       <div className="flex flex-wrap items-end justify-between gap-5">
         <h1 className="display display-xl">Hello, {user.name.split(" ")[0]}</h1>
         <div className="flex gap-2">{user.role !== "customer" && <Link to="/admin" className="btn btn-ink btn-sm">Dashboard</Link>}<button type="button" className="btn btn-line btn-sm" onClick={leave}>Sign out</button></div>
@@ -114,7 +114,7 @@ function MyReviews() {
       {data.to_review.length > 0 && <section><h2 className="display display-sm mb-4">Tell us about</h2><ul className="flex flex-wrap gap-3">{data.to_review.map((p) => <li key={p.id}><button type="button" className="btn btn-line" onClick={() => setTarget(p)}>{p.name}</button></li>)}</ul></section>}
       {data.reviews.length > 0 ? <ul className="grid gap-8 md:grid-cols-2">{data.reviews.map((r) => <li key={r.id}><p className="font-bold">{r.product_name}</p><Stars value={r.rating} /><p className="mt-2">{r.body}</p><p className="muted mt-1 text-[0.9375rem]">{REVIEW_STATE[r.status]}</p></li>)}</ul>
         : !data.to_review.length && <Empty title="You can review a dish once your order is completed." />}
-      <Dialog open={!!target} onClose={() => setTarget(null)} title={target ? `Review the ${target.name}` : ""}>{target && <ReviewForm product={target.id} done={() => { setTarget(null); client.invalidateQueries({ queryKey: ["my-reviews"] }); }} />}</Dialog>
+      <Dialog open={!!target} onClose={() => setTarget(null)} title={target ? `Your review: ${target.name}` : ""}>{target && <ReviewForm product={target.id} done={() => { setTarget(null); client.invalidateQueries({ queryKey: ["my-reviews"] }); }} />}</Dialog>
     </div>
   );
 }

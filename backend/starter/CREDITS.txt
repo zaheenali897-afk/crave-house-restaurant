@@ -1,0 +1,60 @@
+Where the starter pictures come from
+
+layer-*.webp: rendered for this project with tools/render_burger.py.
+Every other picture: Unsplash (Unsplash License, free for commercial use, https://unsplash.com/license).
+Temporary photography: replace it with pictures of your own food under Dashboard > Pictures.
+
+house-stack.jpg  https://images.unsplash.com/photo-1572802419224-296b0aeee0d9
+house-stack-2.jpg  https://images.unsplash.com/photo-1568901346375-23c9450c58cd
+house-stack-3.jpg  https://images.unsplash.com/photo-1605789538467-f715d58e03f9
+smokehouse.jpg  https://images.unsplash.com/photo-1607013251379-e6eecfffe234
+original.jpg  https://images.unsplash.com/photo-1571091718767-18b5b1457add
+original-2.jpg  https://images.unsplash.com/photo-1603064752734-4c48eff53d05
+mushroom-melt.jpg  https://images.unsplash.com/photo-1596956470007-2bf6095e7e16
+mustard-melt.jpg  https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8
+garden-stack.jpg  https://images.unsplash.com/photo-1520072959219-c595dc870360
+slaw-chicken.jpg  https://images.unsplash.com/photo-1606755962773-d324e0a13086
+fried-chicken.jpg  https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec
+fried-chicken-2.jpg  https://images.unsplash.com/photo-1569058242253-92a9c755a0ec
+tenders.jpg  https://images.unsplash.com/photo-1562967914-608f82629710
+tenders-2.jpg  https://images.unsplash.com/photo-1562967916-eb82221dfb92
+sesame-wings.jpg  https://images.unsplash.com/photo-1527477396000-e27163b481c2
+buffalo-wings.jpg  https://images.unsplash.com/photo-1567620832903-9fc6debc209f
+firecracker-bites.jpg  https://images.unsplash.com/photo-1619221882220-947b3d3c8861
+house-fries.jpg  https://images.unsplash.com/photo-1630384060421-cb20d0e0649d
+house-fries-2.jpg  https://images.unsplash.com/photo-1541592106381-b31e9677c0e5
+parmesan-fries.jpg  https://images.unsplash.com/photo-1573080496219-bb080dd4f877
+garlic-fries.jpg  https://images.unsplash.com/photo-1598679253544-2c97992403ea
+onion-rings.jpg  https://images.unsplash.com/photo-1639024471283-03518883512d
+house-combo.jpg  https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5
+double-combo.jpg  https://images.unsplash.com/photo-1561758033-d89a9ad46330
+slider-box.jpg  https://images.unsplash.com/photo-1610614819513-58e34989848b
+cookie-shake.jpg  https://images.unsplash.com/photo-1572490122747-3968b75cc699
+cookie-shake-2.jpg  https://images.unsplash.com/photo-1619158401201-8fa932695178
+strawberry-shake.jpg  https://images.unsplash.com/photo-1579954115545-a95591f28bfc
+chocolate-shake.jpg  https://images.unsplash.com/photo-1553787499-6f9133860278
+mint-lemonade.jpg  https://images.unsplash.com/photo-1621263764928-df1444c5e859
+berry-slush.jpg  https://images.unsplash.com/photo-1568909344668-6f14a07b56a0
+cookie-sundae.jpg  https://images.unsplash.com/photo-1563805042-7684c019e1cb
+caramel-brownie.jpg  https://images.unsplash.com/photo-1551024506-0bccd828d307
+fudge-brownie.jpg  https://images.unsplash.com/photo-1606313564200-e75d5e30476c
+blueberry-cheesecake.jpg  https://images.unsplash.com/photo-1533134242443-d4fd215305ad
+cat-burgers.jpg  https://images.unsplash.com/photo-1596662951482-0c4ba74a6df6
+cat-fries.jpg  https://images.unsplash.com/photo-1576107232684-1279f390859f
+cat-combos.jpg  https://images.unsplash.com/photo-1551782450-a2132b4ba21d
+cat-drinks.jpg  https://images.unsplash.com/photo-1577805947697-89e18249d767
+cat-desserts.jpg  https://images.unsplash.com/photo-1524351199678-941a58a3df50
+kitchen-flames.jpg  https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf
+kitchen-hands.jpg  https://images.unsplash.com/photo-1551218808-94e220e084d2
+beef.jpg  https://images.unsplash.com/photo-1603048297172-c92544798d5a
+cheese.jpg  https://images.unsplash.com/photo-1618164436241-4473940d1f5c
+lettuce.jpg  https://images.unsplash.com/photo-1556801712-76c8eb07bbc9
+tomato.jpg  https://images.unsplash.com/photo-1592924357228-91a4daadcfea
+onions.jpg  https://images.unsplash.com/photo-1508747703725-719777637510
+potatoes.jpg  https://images.unsplash.com/photo-1518977676601-b53f82aba655
+table.jpg  https://images.unsplash.com/photo-1466978913421-dad2ebd01d17
+room-red.jpg  https://images.unsplash.com/photo-1552566626-52f8b828add9
+room-night.jpg  https://images.unsplash.com/photo-1590846406792-0adc7f938f1d
+room-day.jpg  https://images.unsplash.com/photo-1555396273-367ea4eb4db5
+room-dark.jpg  https://images.unsplash.com/photo-1517248135467-4c7edcad34c4
+banner-burger.jpg  https://images.unsplash.com/photo-1586816001966-79b736744398

@@ -59,9 +59,9 @@ export function BuyBar({ product, buy }: { product: Product; buy: Buy }) {
   return (
     <div className="grid gap-3">
       {buy.error && <p className="notice notice-bad" role="alert">{buy.error}</p>}
-      <div className="flex gap-3">
+      <div className="flex gap-2.5 sm:gap-3">
         <Quantity value={buy.quantity} onChange={buy.setQuantity} label={`How many ${product.name}`} disabled={!product.orderable} />
-        <button type="button" className="btn flex-1 !min-h-[3.4rem]" onClick={buy.add} disabled={!product.orderable || buy.adding}>
+        <button type="button" className="btn flex-1 !min-h-[3.4rem] !px-3 whitespace-nowrap" onClick={buy.add} disabled={!product.orderable || buy.adding}>
           {product.orderable ? <><span>{buy.adding ? "Adding" : "Add to basket"}</span><span className="figure">{money(buy.total)}</span></> : "Not available today"}
         </button>
       </div>

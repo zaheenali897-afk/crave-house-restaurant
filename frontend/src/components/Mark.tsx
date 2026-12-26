@@ -9,13 +9,13 @@ export const Symbol = ({ className = "" }: { className?: string }) => (
 );
 
 /** Uploaded logo when there is one, otherwise the drawn mark with the restaurant's name. */
-export function Mark({ className = "" }: { className?: string }) {
+export function Mark({ className = "", tone = "text-tomato" }: { className?: string; tone?: string }) {
   const { site } = useSite();
   if (site.logo) return <Picture image={site.logo} alt={site.site_name} sizes="200px" priority className={`h-10 w-auto ${className}`} />;
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <Symbol className="h-7 w-auto text-tomato" />
-      <span className="text-[1.3rem] leading-none tracking-[-0.045em]" style={{ fontWeight: 900, fontStretch: "122%" }}>{site.site_name}</span>
+    <span className={`inline-flex items-center gap-2 sm:gap-2.5 ${className}`}>
+      <Symbol className={`h-6 w-auto sm:h-7 ${tone}`} />
+      <span className="text-[1.15rem] leading-none whitespace-nowrap sm:text-[1.3rem] tracking-[-0.045em]" style={{ fontWeight: 900, fontStretch: "122%" }}>{site.site_name}</span>
     </span>
   );
 }

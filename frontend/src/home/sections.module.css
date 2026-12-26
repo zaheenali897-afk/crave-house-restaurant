@@ -1,5 +1,6 @@
 .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1rem; margin-top: clamp(2.5rem, 5vw, 5rem); }
 .lead { grid-column: 1 / -1; }
+@media (max-width: 899px) { .featured > :last-child:nth-child(even) { grid-column: 1 / -1; } }
 @media (min-width: 900px) {
   .featured { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 6.5rem) clamp(1.5rem, 2.5vw, 3rem); align-items: end; }
   .lead { grid-column: 1 / 9; margin-left: calc(var(--gutter) * -1); }
@@ -37,7 +38,7 @@
 .meal { display: grid; background: var(--color-cream); color: var(--color-ink); overflow: hidden; }
 .meal > img { aspect-ratio: 4 / 3; }
 @media (min-width: 900px) {
-  .sheet { position: sticky; top: calc(var(--bar) + 1rem + var(--i) * 0.9rem); margin-bottom: 4vh; }
+  .sheet { position: sticky; top: calc(var(--head) + 1rem + var(--i) * 0.9rem); margin-bottom: 4vh; }
   .meal { grid-template-columns: 1.25fr 1fr; height: min(72vh, 42rem); }
   .meal > img { aspect-ratio: auto; min-height: 0; }
 }

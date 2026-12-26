@@ -40,7 +40,7 @@ export default function Checkout() {
   if (error && !cart) return <Failed error={error} retry={refetch} />;
   if (!cart || done.current) return <Loading />;
   if (!cart.lines.length) return (
-    <div className="wrap grid min-h-[75vh] content-center justify-items-start gap-6 pt-[var(--bar)]"><h1 className="display display-xl">Nothing to check out yet.</h1><Link to="/menu" className="btn">Open the menu</Link></div>
+    <div className="wrap grid min-h-[75vh] content-center justify-items-start gap-6 pt-[var(--head)]"><h1 className="display display-xl">Nothing to check out yet.</h1><Link to="/menu" className="btn">Open the menu</Link></div>
   );
 
   const isDelivery = cart.fulfilment === "delivery";
@@ -72,7 +72,7 @@ export default function Checkout() {
 
   const cities = delivery.cities;
   return (
-    <form ref={formRef} onSubmit={submit} className="wrap grid gap-12 pt-[calc(var(--bar)+3rem)] pb-[var(--section)] lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+    <form ref={formRef} onSubmit={submit} className="wrap grid gap-12 pt-[calc(var(--head)+3rem)] pb-[var(--section)] lg:grid-cols-[1.4fr_1fr] lg:gap-20">
       <div className="grid content-start gap-11">
         <h1 className="display display-lg">Checkout</h1>
         {!user && <p className="-mt-6">Ordering as a guest. <Link className="link font-semibold" to="/login?next=/checkout">Sign in</Link> to use a saved address.</p>}
@@ -123,7 +123,7 @@ export default function Checkout() {
           ))}
         </ul>
         <Link to="/cart" className="link justify-self-start text-[0.9688rem]">Change the basket</Link>
-        <CouponSlot><CouponBox cart={cart} /></CouponSlot>
+        <CouponBox cart={cart} />
         <Totals sums={cart} fulfilment={cart.fulfilment} code={cart.coupon?.code} />
         {Number(cart.minimum_gap) > 0 && <p className="notice notice-warn">Add {money(cart.minimum_gap)} more to reach the minimum for delivery.</p>}
         {!taking_orders && <p className="notice notice-warn">We are not taking orders right now.</p>}
@@ -133,6 +133,3 @@ export default function Checkout() {
     </form>
   );
 }
-
-/** The code box is a form of its own and HTML forbids nested forms, so its submit is kept from bubbling. */
-function CouponSlot({ children }: { children: React.ReactNode }) { return <div onSubmit={(e) => e.stopPropagation()}>{children}</div>; }

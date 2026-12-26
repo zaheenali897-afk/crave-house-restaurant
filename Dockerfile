@@ -19,6 +19,6 @@ RUN DJANGO_SECRET_KEY=used-only-while-building-the-image-never-at-runtime DATABA
     python manage.py collectstatic --noinput
 RUN useradd --create-home crave && mkdir -p /data/media && chown -R crave /data /app/backend
 ENV MEDIA_ROOT=/data/media
-USER crave
+# Starts as root only to take ownership of a freshly mounted disk; start.sh then drops to the crave user.
 EXPOSE 8000
 CMD ["sh", "start.sh"]

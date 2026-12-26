@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { messageOf } from "@/lib/api";
 import { useCartChange } from "@/lib/queries";
 import type { Cart } from "@/lib/types";
@@ -15,12 +15,13 @@ export function CouponBox({ cart }: { cart: Cart }) {
       {cart.coupon.issue && <p className="field-error">{cart.coupon.issue}</p>}
     </div>
   );
-  const apply = (e: FormEvent) => { e.preventDefault(); if (code.trim()) change.mutate({ type: "coupon", code }, { onSuccess: () => setCode("") }); };
+  // Not a <form>: at checkout this box sits inside one, and HTML does not nest them.
+  const apply = () => { if (code.trim()) change.mutate({ type: "coupon", code }, { onSuccess: () => setCode("") }); };
   return (
-    <form onSubmit={apply} className="grid grid-cols-[1fr_auto] items-end gap-2">
-      <Input label="Offer code" autoCapitalize="characters" autoComplete="off" value={code} onChange={(e) => { setCode(e.target.value); change.reset(); }} />
-      <button className="btn btn-ink" disabled={change.isPending || !code.trim()}>Apply</button>
+    <div role="group" aria-label="Offer code" className="grid grid-cols-[1fr_auto] items-end gap-2">
+      <Input label="Offer code" autoCapitalize="characters" autoComplete="off" value={code} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); apply(); } }} onChange={(e) => { setCode(e.target.value); change.reset(); }} />
+      <button type="button" className="btn btn-ink" onClick={apply} disabled={change.isPending || !code.trim()}>Apply</button>
       {change.isError && <p className="field-error col-span-2" role="alert">{messageOf(change.error)}</p>}
-    </form>
+    </div>
   );
 }

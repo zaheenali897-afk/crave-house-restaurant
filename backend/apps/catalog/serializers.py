@@ -40,12 +40,13 @@ class ProductCardSerializer(serializers.ModelSerializer):
     from_price = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
     compare_price = serializers.SerializerMethodField()
     has_options = serializers.SerializerMethodField()
+    has_range = serializers.SerializerMethodField(help_text="Sizes cost different amounts, so from_price is only the start.")
     orderable = serializers.BooleanField(read_only=True)
 
     class Meta:
         model = Product
         fields = ["id", "name", "slug", "summary", "label", "image", "hover_image", "category", "from_price",
-                  "compare_price", "has_options", "orderable", "is_featured", "is_bestseller"]
+                  "compare_price", "has_options", "has_range", "orderable", "is_featured", "is_bestseller"]
 
     def get_image(self, obj):
         return asset_data(obj.image)
@@ -62,6 +63,9 @@ class ProductCardSerializer(serializers.ModelSerializer):
         sizes = [s for s in obj.variations.all() if s.is_available]
         source = min(sizes, key=lambda s: s.current_price) if sizes else obj
         return str(source.price) if source.on_sale else None
+
+    def get_has_range(self, obj):
+        return len({s.current_price for s in obj.variations.all() if s.is_available}) > 1
 
     def get_has_options(self, obj):
         return bool(obj.variations.all()) or any(g.is_active for g in obj.addon_groups.all())

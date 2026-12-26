@@ -52,7 +52,7 @@ function Editor({ start }: { start: Data }) {
   const v = form.values;
   const dirty = useMemo(() => JSON.stringify(v) !== JSON.stringify(saved), [v, saved]);
   useUnsaved(dirty);
-  useEffect(() => { if (!v.category && categories[0] && !start.id) form.set("category", categories[0].id); }, [categories]);
+  useEffect(() => { if (v.category || !categories[0] || start.id) return; setSaved((d) => ({ ...d, category: categories[0].id })); form.set("category", categories[0].id); }, [categories]);
   const size = (key: string, change: Partial<Size>) => form.set("variations", v.variations.map((s) => (s.key === key ? { ...s, ...change } : change.is_default ? { ...s, is_default: false } : s)));
   const addSize = () => form.set("variations", [...v.variations, { key: newKey(), name: "", detail: "", sku: "", price: v.variations.at(-1)?.price ?? v.price, sale_price: null, image: null, is_available: true, is_default: !v.variations.length }]);
   const money = { inputMode: "decimal" as const, type: "number", min: 0, step: restaurant.currency_decimals ? 0.01 : 1 };
@@ -74,7 +74,7 @@ function Editor({ start }: { start: Data }) {
           <FormPanel title="Price and sizes" note={v.variations.length ? "Each size has its own price." : "One price, or add sizes such as Single and Double."}>
             {!v.variations.length ? <><Input label={`Price (${sum})`} required {...money} {...form.bind("price")} /><Input label={`Sale price (${sum})`} optional {...money} {...form.bind("sale_price")} /></> : (
               <div className="sm:col-span-2">
-                <Input label="What the choice is called" maxLength={40} wrap="mb-4 max-w-60" {...form.bind("variation_label")} />
+                <Input label="What the choice is called" maxLength={30} wrap="mb-4 max-w-60" {...form.bind("variation_label")} />
                 <div className="rounded-panel border border-ink/12"><SortList label="Sizes" items={v.variations} keyOf={(s) => s.key} onSort={(list) => form.set("variations", list)} render={(s) => { const n = v.variations.findIndex((x) => x.key === s.key); const wrong = (f: string) => form.errors[`variations.${n}.${f}`]; return (
                   <div className="grid gap-3 py-1 sm:grid-cols-2 lg:grid-cols-4">
                     <Input label="Name" required value={s.name} error={wrong("name")} onChange={(e) => size(s.key, { name: e.target.value })} />
@@ -99,7 +99,7 @@ function Editor({ start }: { start: Data }) {
           <FormPanel title="Visibility">
             <SwitchRow label="Published" help="Shown on the menu." on={v.is_published} onChange={(x) => form.set("is_published", x)} /><SwitchRow label="Available" help="Switch off when it runs out for the day." on={v.is_available} onChange={(x) => form.set("is_available", x)} />
             <SwitchRow label="Featured" on={v.is_featured} onChange={(x) => form.set("is_featured", x)} /><SwitchRow label="Best seller" on={v.is_bestseller} onChange={(x) => form.set("is_bestseller", x)} />
-            <Input label="Label on the picture" maxLength={30} optional placeholder="New" wrap="sm:col-span-2" {...form.bind("label")} />
+            <Input label="Label on the picture" maxLength={24} optional placeholder="New" wrap="sm:col-span-2" {...form.bind("label")} />
           </FormPanel>
           <FormPanel title="Add-ons" note="Which choices customers get with this dish."><div className="grid gap-3 sm:col-span-2">{groups.map((g) => <label key={g.id} className="flex items-start gap-3"><input type="checkbox" className="check mt-0.5" checked={v.addon_groups.includes(g.id)} onChange={(e) => form.set("addon_groups", e.target.checked ? [...v.addon_groups, g.id] : v.addon_groups.filter((x) => x !== g.id))} /><span>{g.name}<span className="muted block text-sm">{g.addons.map((a) => a.name).join(", ")}</span></span></label>)}{!groups.length && <p className="muted">Create groups under Add-ons first.</p>}</div></FormPanel>
           <FormPanel title="Kitchen">

@@ -109,9 +109,9 @@ def clean_choice(product, variation_id, addon_ids):
             if not addon.is_available:
                 raise Problem(f"{addon.name} is not available right now.", "unavailable")
         if len(picked) < group.min_select:
-            raise Problem(f"{group.name}: choose at least {group.min_select}.", "addons")
+            raise Problem(f"{group.name.rstrip(" ?!.:")}: choose at least {group.min_select}.", "addons")
         if len(picked) > group.max_select:
-            raise Problem(f"{group.name}: choose no more than {group.max_select}.", "addons")
+            raise Problem(f"{group.name.rstrip(" ?!.:")}: choose no more than {group.max_select}.", "addons")
         addons += picked
     if {a.pk for a in addons} != chosen:
         raise Problem("One of those extras does not belong to this product.", "addons")

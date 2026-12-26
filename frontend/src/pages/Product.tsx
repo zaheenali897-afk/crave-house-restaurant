@@ -60,7 +60,7 @@ function View({ data: { product, related, reviews, rating } }: { data: Data }) {
             )}
           </div>
         </div>
-        <div className="grid content-start gap-8 px-[var(--gutter)] pt-9 pb-16 lg:px-[4.5vw] lg:pt-[calc(var(--bar)+3rem)]">
+        <div className="grid content-start gap-8 px-[var(--gutter)] pt-9 pb-16 lg:px-[4.5vw] lg:pt-[calc(var(--head)+3rem)]">
           <div>
             <Link to={`/menu?category=${product.category.slug}`} className="link inline-block py-1 font-semibold">{product.category.name}</Link>
             <Rise text={product.name} as="h1" className="display display-lg mt-3" now by="word" />

@@ -33,7 +33,7 @@ export type NavItem = { id: number; label: string; url: string };
 export type Category = { id: number; name: string; slug: string; description: string; image: Picture | null; product_count: number };
 export type ProductCard = {
   id: number; name: string; slug: string; summary: string; label: string; image: Picture | null; hover_image: Picture | null;
-  category: { name: string; slug: string }; from_price: string; compare_price: string | null; has_options: boolean;
+  category: { name: string; slug: string }; from_price: string; compare_price: string | null; has_options: boolean; has_range: boolean;
   orderable: boolean; is_featured: boolean; is_bestseller: boolean;
 };
 export type Variation = {

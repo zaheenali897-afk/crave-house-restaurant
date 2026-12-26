@@ -39,7 +39,7 @@ export default function Products() {
               <tbody>{data.results.map((p) => (
                 <tr key={p.id}>
                   <td data-lead><span className="flex items-center gap-3"><Picture image={p.image} alt="" sizes="48px" className="h-12 w-12 flex-none object-cover" /><span><Link to={`/admin/products/${p.id}`} className="adm-main-link">{p.name}</Link><span className="muted block text-sm">{p.category_name}{p.sku && `, ${p.sku}`}</span></span></span></td>
-                  <td data-label="Price" className="adm-num font-semibold">{p.sizes > 1 && <span className="muted mr-1 text-sm font-normal">from</span>}{money(p.from_price)}</td>
+                  <td data-label="Price" className="adm-num font-semibold"><span>{p.sizes > 1 && <span className="muted mr-1 text-sm font-normal">from</span>}{money(p.from_price)}</span></td>
                   <td data-label="Stock">{!p.track_stock ? <span className="muted">Not counted</span> : <Badge tone={!p.stock_quantity ? "bad" : p.stock_quantity <= p.low_stock_threshold ? "warn" : "good"}>{p.stock_quantity} left</Badge>}</td>
                   {([["is_published", "Published"], ["is_available", "Available"], ["is_featured", "Featured"], ["is_bestseller", "Best seller"]] as const).map(([key, label]) => <td key={key} data-label={label}><Switch on={p[key]} label={`${label}: ${p.name}`} onChange={(v) => flag(p, key, v)} disabled={busy} /></td>)}
                   <td className="adm-num whitespace-nowrap"><button type="button" className="icon-btn" aria-label={`Copy ${p.name}`} onClick={() => copy(p)}><Copy size={16} /></button><button type="button" className="icon-btn" aria-label={`Delete ${p.name}`} onClick={() => setDrop(p)}><Trash2 size={16} /></button></td>

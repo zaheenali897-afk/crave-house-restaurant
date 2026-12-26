@@ -34,12 +34,16 @@ export default function Menu() {
     queryKey: ["products", query.toString()], queryFn: ({ signal }) => api<Page<Card>>(`catalog/products/?${query}`, { signal }), placeholderData: keepPreviousData,
   });
 
-  const set = (key: string, value: string) => setParams((now) => {
-    const next = new URLSearchParams(now);
+  // Two quick changes can land before the router has drawn the first, so build on the latest one asked for.
+  const latest = useRef(params);
+  useEffect(() => { latest.current = params; }, [params]);
+  const set = (key: string, value: string) => {
+    const next = new URLSearchParams(latest.current);
     if (value) next.set(key, value); else next.delete(key);
     if (key !== "page") next.delete("page");
-    return next;
-  }, { replace: key === "q", preventScrollReset: true });
+    latest.current = next;
+    setParams(next, { replace: key === "q", preventScrollReset: true });
+  };
 
   useEffect(() => { setText(params.get("q") ?? ""); }, [params.get("q")]);
   useEffect(() => {
@@ -53,7 +57,7 @@ export default function Menu() {
 
   const chosen = FILTERS.filter(([key]) => params.get(key) === "1");
   const plain = !category && !params.get("q") && !params.get("sort") && !chosen.length;
-  const clear = () => { setText(""); setParams({}, { preventScrollReset: true }); };
+  const clear = () => { setText(""); latest.current = new URLSearchParams(); setParams({}, { preventScrollReset: true }); };
   const pickCategory = (slug: string) => {
     set("category", slug);
     if (bar.current && bar.current.getBoundingClientRect().top <= 80) window.scrollTo({ top: bar.current.offsetTop - 60, behavior: "smooth" });
@@ -65,7 +69,7 @@ export default function Menu() {
   return (
     <>
       {top?.banner && (
-        <section className="relative mt-[var(--bar)] overflow-hidden bg-ink text-cream">
+        <section className="relative mt-[var(--head)] overflow-hidden bg-ink text-cream">
           {top.banner.image && <Picture image={top.banner.image} alt="" sizes="100vw" priority className="absolute inset-0 h-full w-full object-cover opacity-55" />}
           <div className="wrap relative grid min-h-52 content-end gap-3 py-8">
             <p className="display display-md">{top.banner.title}</p>
@@ -74,7 +78,7 @@ export default function Menu() {
           </div>
         </section>
       )}
-      <div className={`wrap grid gap-6 pb-8 lg:grid-cols-[1fr_24rem] lg:items-end ${top?.banner ? "pt-10" : "pt-[calc(var(--bar)+3.5rem)]"}`}>
+      <div className={`wrap grid gap-6 pb-8 lg:grid-cols-[1fr_24rem] lg:items-end ${top?.banner ? "pt-10" : "pt-[calc(var(--head)+3.5rem)]"}`}>
         <div>
           <Rise key={current?.slug ?? "all"} text={current?.name ?? "The menu"} as="h1" className="display display-xl" now />
           {current?.description && <p className="measure mt-4 text-lg">{current.description}</p>}

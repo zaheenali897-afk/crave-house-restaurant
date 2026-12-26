@@ -52,7 +52,7 @@
   .icon-btn { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-control); transition: background var(--quick); }
   .icon-btn:hover { background: color-mix(in srgb, currentColor 11%, transparent); }
 
-  .field { display: grid; gap: 0.4rem; min-width: 0; }
+  .field { display: grid; align-content: start; gap: 0.4rem; min-width: 0; }
   .field-label { font-weight: 650; font-size: 0.9375rem; }
   .field-help { font-size: 0.875rem; opacity: 0.72; }
   .field-error { font-size: 0.875rem; font-weight: 600; color: var(--color-tomato-deep); }

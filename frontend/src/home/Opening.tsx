@@ -43,8 +43,9 @@ export function Opening({ section }: { section: HomeSection }) {
       const stage = q("[data-cam=stage]")[0], whole = q("[data-cam=whole]");
       const sheets = (q("[data-cam=layer]") as HTMLElement[]).sort((a, b) => Number(a.dataset.index) - Number(b.dataset.index)), labels = q("[data-cam=label]");
       const open = wide ? 0.6 : 0.68;
-      const toCentre = () => { const box = stage.parentElement!.getBoundingClientRect(); return box.width * (wide ? 0.5 : 0.36) - stage.offsetLeft; };
-      const toMiddle = () => scope.offsetHeight * (wide ? 0.5 : 0.41) - stage.offsetTop;
+      const across = (part: number) => () => stage.parentElement!.clientWidth * part - stage.offsetLeft - stage.offsetWidth / 2;
+      const centre = across(0.5), aside = across(wide ? 0.5 : 0.35); // phones need room for the names beside the stack
+      const toMiddle = () => scope.offsetHeight * (wide ? 0.5 : 0.41) - stage.offsetTop - stage.offsetHeight / 2;
 
       const film = gsap.timeline({
         defaults: { ease: "none" },
@@ -59,7 +60,7 @@ export function Opening({ section }: { section: HomeSection }) {
       film
         .to(q("[data-cam=headline]"), { scaleY: 0, duration: 0.9, ease: "power2.in", stagger: 0.08 }, 0)
         .to(q("[data-cam=copy]"), { y: -60, autoAlpha: 0, duration: 0.5, ease: "power1.in" }, 0)
-        .to(stage, { x: toCentre, y: toMiddle, scale: 1.28, duration: 1.25, ease: "power2.inOut" }, 0)
+        .to(stage, { x: centre, y: toMiddle, scale: 1.28, duration: 1.25, ease: "power2.inOut" }, 0)
         .to(q("[data-cam=pour]"), { clipPath: "inset(0% 0% 100% 0%)", duration: 0.95, ease: "power2.inOut" }, 0.45);
 
       if (sheets.length) {
@@ -67,11 +68,12 @@ export function Opening({ section }: { section: HomeSection }) {
         film
           .set(sheets, { autoAlpha: 1 }, 1.25)
           .to(whole, { autoAlpha: 0, duration: 0.14 }, 1.28)
-          .to(stage, { scale: open, duration: 1.5, ease: "power2.inOut" }, 1.3);
+          .to(stage, { x: aside, scale: open, duration: 1.5, ease: "power2.inOut" }, 1.3);
         order.forEach((i, n) => film.to(sheets[i], { yPercent: layers[i].shift, duration: 1.25, ease: "power2.inOut" }, 1.3 + n * 0.035));
         // 3. Lines draw out, names follow.
         labels.forEach((label, n) => {
           film
+            .set(label, { autoAlpha: 1 }, 2.42 + n * 0.07)
             .fromTo(label.querySelector("path"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power1.out" }, 2.45 + n * 0.07)
             .fromTo(label.querySelector("circle"), { scale: 0, transformOrigin: "center" }, { scale: 1, duration: 0.2 }, 2.42 + n * 0.07)
             .fromTo(label.querySelector("[data-name]"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power1.out" }, 2.62 + n * 0.07);
@@ -83,7 +85,7 @@ export function Opening({ section }: { section: HomeSection }) {
           .to(q("[data-cam=info]"), { y: -50, autoAlpha: 0, duration: 0.4, ease: "power1.in" }, 4.1);
         order.forEach((i, n) => film.to(sheets[i], { yPercent: 0, duration: 0.95, ease: "power3.in" }, 4.25 + (order.length - n) * 0.03));
         film
-          .to(stage, { scale: 1.02, duration: 1.1, ease: "power2.inOut" }, 4.3)
+          .to(stage, { x: centre, scale: wide ? 1.02 : 1, duration: 1.1, ease: "power2.inOut" }, 4.3)
           .to(whole, { autoAlpha: 1, duration: 0.1 }, 5.44)
           .set(sheets, { autoAlpha: 0 }, 5.55)
           // The stack lands: one short press, like the headline before it.
@@ -93,7 +95,7 @@ export function Opening({ section }: { section: HomeSection }) {
       // 5. The table comes up under it and the page goes on from there.
       film
         .fromTo(q("[data-cam=table]"), { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "power2.inOut" }, 5.75)
-        .to(stage, { scale: 0.8, duration: 0.8, ease: "power2.inOut" }, 5.75);
+        .to(stage, { scale: 0.8, y: () => scope.offsetHeight * 0.54 - stage.offsetTop - stage.offsetHeight / 2, duration: 0.8, ease: "power2.inOut" }, 5.75);
 
       const images = q("img") as HTMLImageElement[];
       const refresh = () => ScrollTrigger.refresh();
@@ -105,7 +107,7 @@ export function Opening({ section }: { section: HomeSection }) {
     media.add(CALM, () => { scope.dataset.calm = "true"; return () => { delete scope.dataset.calm; }; });
   }, [section.id, section.content]);
 
-  const size = "(min-width: 900px) 62vw, 110vw";
+  const size = "(min-width: 900px) 64vw, 110vw";
   return (
     <section ref={ref} data-opening className={css.scene} style={fit}>
       <div className={css.frame}>
@@ -140,7 +142,7 @@ export function Opening({ section }: { section: HomeSection }) {
         {layers.length > 0 && (
           <ul className={css.labels}>
             {layers.map((layer, i) => layer.name && (
-              <li key={i} data-cam="label" data-side={i % 2 ? "left" : "right"} style={{ top: `${layer.anchor + layer.shift}%` }}>
+              <li key={i} data-cam="label" style={{ top: `${layer.anchor + layer.shift}%` }}>
                 <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden><path d="M2 6H100" pathLength={1} vectorEffect="non-scaling-stroke" /></svg>
                 <svg viewBox="0 0 10 10" aria-hidden className={css.dot}><circle cx="5" cy="5" r="4" /></svg>
                 <span data-name><strong>{layer.name}</strong>{layer.note && <small>{layer.note}</small>}</span>
@@ -149,7 +151,7 @@ export function Opening({ section }: { section: HomeSection }) {
           </ul>
         )}
         <div data-cam="info" className={css.info}>
-          {c.scene_title && <h2 className="display display-md">{c.scene_title}</h2>}
+          {c.scene_title && <h2 className="display">{c.scene_title}</h2>}
           {c.scene_text && <p>{c.scene_text}</p>}
           {c.scene_link_label && <div><Go to={c.scene_link || "/menu"} className="btn">{c.scene_link_label}</Go></div>}
         </div>

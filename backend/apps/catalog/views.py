@@ -67,10 +67,12 @@ class ProductDetailView(APIView):
             products.prefetch_related("addon_groups__addons", "variations__image"), slug=slug
         )
         approved = product.reviews.filter(status="approved")
-        related = products.filter(category=product.category).exclude(pk=product.pk)[:4]
+        # What people add to it: popular dishes from the rest of the menu, one per category, then more of the same.
+        others = products.exclude(category=product.category).filter(is_available=True)
+        related = list({p.category_id: p for p in others.filter(is_bestseller=True)}.values())[:4]
         if len(related) < 4:
-            others = products.filter(is_bestseller=True).exclude(category=product.category)[: 4 - len(related)]
-            related = [*related, *others]
+            same = products.filter(category=product.category).exclude(pk=product.pk)
+            related += same[: 4 - len(related)]
         return Response(
             {
                 "product": ProductDetailSerializer(product).data,

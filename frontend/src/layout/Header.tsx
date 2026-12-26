@@ -49,10 +49,10 @@ export function Header() {
   return (
     <header className={css.header} data-solid={solid || !onHome} data-hidden={hidden && !open} data-open={open} data-nav>
       {!taking_orders
-        ? <p className={css.strip}>We are not taking orders right now. You can still look through the menu.</p>
-        : strip && <p className={css.strip}>{strip.title}{strip.text && <span className="hidden font-normal sm:inline"> {strip.text}</span>} {strip.link && <Go to={strip.link} className="link">{strip.button_label || "See more"}</Go>}</p>}
+        ? <p data-notice className={css.strip}>We are not taking orders right now. You can still look through the menu.</p>
+        : strip && <p data-notice className={css.strip}>{strip.title}{strip.text && <span className="hidden font-normal sm:inline"> {strip.text}</span>} {strip.link && <Go to={strip.link} className="link">{strip.button_label || "See more"}</Go>}</p>}
       <div className={css.bar}>
-        <Link to="/" aria-label="Home" className="relative z-10"><Mark /></Link>
+        <Link to="/" aria-label="Home" className="relative z-10"><Mark tone={(solid || !onHome) && !open ? "text-tomato" : ""} /></Link>
         <nav aria-label="Main" className={css.links} onMouseLeave={() => setHovered(null)}>
           {links.header.map((link) => (
             <span key={link.id} className="relative" onMouseEnter={() => setHovered(link.id)}>

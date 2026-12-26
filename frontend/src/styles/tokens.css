@@ -45,6 +45,8 @@
   --gutter: clamp(1.15rem, 4vw, 4.5rem);
   --section: clamp(5rem, 11vw, 11rem);
   --bar: 4.5rem;
+  /* Everything fixed at the top: the bar, and the notice above it when there is one */
+  --head: var(--bar);
   --quick: 180ms;
   --steady: 420ms;
   --slow: 900ms;
@@ -52,3 +54,4 @@
 @media (max-width: 767px) {
   :root { --bar: 3.75rem; }
 }
+:root:has([data-notice]) { --head: calc(var(--bar) + 2.15rem); }

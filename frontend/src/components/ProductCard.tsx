@@ -42,9 +42,9 @@ export function ProductCard({ product, sizes, className = "", tall }: { product:
         {product.label && <span className={css.label}>{product.label}</span>}
         <div className={css.action}><AddButton product={product} /></div>
       </div>
-      <div className="mt-3.5 flex items-start justify-between gap-4">
+      <div className="mt-3.5 grid justify-items-start gap-1">
         <h3 className="display display-sm"><Link to={`/menu/${product.slug}`} className={css.cover}>{product.name}</Link></h3>
-        <Price now={product.from_price} was={product.compare_price} className="pt-0.5 text-lg" />
+        <Price now={product.from_price} was={product.compare_price} from={product.has_range} className="text-lg" />
       </div>
       {product.summary && <p className="muted mt-1.5 text-[0.9688rem] leading-snug">{product.summary}</p>}
     </article>

@@ -36,7 +36,7 @@ let holds = 0;
 export function useSmoothScroll() {
   useEffect(() => {
     if (isCalm() || !matchMedia("(pointer: fine)").matches) return;
-    const scroller = new Lenis({ lerp: 0.12, anchors: true });
+    const scroller = new Lenis({ lerp: 0.12 });
     lenis = scroller;
     const tick = (seconds: number) => scroller.raf(seconds * 1000);
     scroller.on("scroll", ScrollTrigger.update);
@@ -54,6 +54,18 @@ export function useSmoothScroll() {
 export function jumpToTop() {
   if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
   else window.scrollTo(0, 0);
+}
+
+export function scrollToElement(target: HTMLElement, now = false) {
+  if (now) {
+    const top = target.getBoundingClientRect().top + scrollY;
+    if (lenis) { lenis.resize(); lenis.scrollTo(top, { immediate: true, force: true }); }
+    else window.scrollTo({ top, behavior: "instant" });
+    return;
+  }
+  ScrollTrigger.refresh();
+  if (lenis) lenis.scrollTo(target, { duration: 1.2 });
+  else target.scrollIntoView({ behavior: isCalm() ? "auto" : "smooth" });
 }
 
 export function holdScroll() {

@@ -41,7 +41,7 @@ export function useBuy(product: Product, onAdded?: () => void) {
   async function add() {
     const missing = product.addon_groups.find((g) => pickedIn(g.id) < g.min_select);
     if (missing) {
-      setError(`${missing.name}: choose ${missing.min_select === 1 ? "one" : `at least ${missing.min_select}`}.`);
+      setError(`${missing.name.replace(/[ ?!.:]+$/, "")}: choose ${missing.min_select === 1 ? "one" : `at least ${missing.min_select}`}.`);
       document.getElementById(`group-${missing.id}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
       return;
     }

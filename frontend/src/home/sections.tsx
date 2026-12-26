@@ -45,7 +45,7 @@ export function Featured({ section }: SectionProps) {
               <h3 className="display display-lg"><Link to={`/menu/${lead.slug}`}>{lead.name}</Link></h3>
               <p className="mt-3 text-lg">{lead.summary}</p>
             </div>
-            <div className="flex items-center gap-5"><Price now={lead.from_price} was={lead.compare_price} from={lead.has_options} className="text-2xl" /><AddButton product={lead} wide /></div>
+            <div className="flex items-center gap-5"><Price now={lead.from_price} was={lead.compare_price} from={lead.has_range} className="text-2xl" /><AddButton product={lead} wide /></div>
           </div>
         </article>
         {rest.map((product) => <ProductCard key={product.id} product={product} sizes="(min-width: 900px) 34vw, 50vw" tall />)}
@@ -128,7 +128,7 @@ export function Combos({ section }: SectionProps) {
                   <h3 className="display display-lg"><Link to={`/menu/${product.slug}`}>{product.name}</Link></h3>
                   <p className="mt-4 max-w-md text-lg">{product.summary}</p>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-5"><Price now={product.from_price} was={product.compare_price} className="text-[clamp(2rem,4vw,3.75rem)] leading-none" /><AddButton product={product} wide /></div>
+                <div className="flex flex-wrap items-center justify-between gap-5"><Price now={product.from_price} was={product.compare_price} from={product.has_range} className="text-[clamp(2rem,4vw,3.75rem)] leading-none" /><AddButton product={product} wide /></div>
               </div>
             </article>
           </div>
@@ -323,7 +323,7 @@ export function Visit({ section }: SectionProps) {
   const { restaurant, is_open } = useSite();
   const today = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: restaurant.timezone }).format(new Date()).toLowerCase();
   return (
-    <section id="visit" className="grid bg-paper lg:grid-cols-2">
+    <section className="grid bg-paper lg:grid-cols-2">
       <Reveal image={section.content.image} sizes="(min-width: 1024px) 50vw, 100vw" className="min-h-[22rem] lg:min-h-[44rem]" />
       <div className="px-[var(--gutter)] py-[calc(var(--section)*0.7)] lg:px-[6vw]">
         <Rise text={section.content.title} className="display display-lg" />

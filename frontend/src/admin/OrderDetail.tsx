@@ -18,7 +18,7 @@ export default function OrderDetail() {
   const manager = useUser()!.role !== "kitchen";
   const { act, busy } = useAct();
   const [note, setNote] = useState("");
-  const [ask, setAsk] = useState<"cancel" | "refund" | "cash" | null>(null);
+  const [ask, setAsk] = useState<"cancel" | "refund" | "cash" | "finish" | null>(null);
   const [reason, setReason] = useState("");
   const { data: o, error, refetch } = useQuery({ queryKey: ["admin", "order", id], queryFn: () => api<Full>(`admin/orders/${id}/`), refetchInterval: 20_000 });
   if (error && !o) return <Problem error={error} retry={refetch} />;
@@ -31,7 +31,7 @@ export default function OrderDetail() {
       <Head title={o.number} back={{ to: "/admin/orders", label: "Orders" }} note={showDateTime(o.created_at)}>
         <button type="button" className="btn btn-line" onClick={() => window.print()}><Printer size={16} />Print</button>
         {o.next_statuses.includes("cancelled") && <button type="button" className="btn btn-line" onClick={() => setAsk("cancel")}>Cancel order</button>}
-        {forward.map((s) => <button key={s} type="button" className="btn" disabled={busy} onClick={() => go("status", { status: s }, `${o.number}: ${STATUS_LABEL[s].toLowerCase()}`)}>{DO[s]}</button>)}
+        {forward.map((s) => <button key={s} type="button" className="btn" disabled={busy} onClick={() => s === "completed" && cashDue ? setAsk("finish") : go("status", { status: s }, `${o.number}: ${STATUS_LABEL[s].toLowerCase()}`)}>{DO[s]}</button>)}
       </Head>
       {o.waiting_for_payment && o.status !== "cancelled" && <div className="notice notice-warn no-print mb-5 flex flex-wrap items-center justify-between gap-3">The online payment is not confirmed yet, so this order cannot move on.<button type="button" className="btn btn-line" disabled={busy} onClick={() => go("check-payment", {}, "Payment checked")}>Check with the gateway</button></div>}
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
@@ -68,7 +68,12 @@ export default function OrderDetail() {
         <p className="mb-4">The customer is told by email.{o.payment_status === "paid" && " The money is not returned by cancelling; use Refund for that."}</p><Area label="Reason" optional value={reason} onChange={(e) => setReason(e.target.value)} />
       </Confirm>
       <Confirm ask={ask === "refund" ? `Refund ${money(o.total, o)}?` : null} yes="Refund" busy={busy} onClose={() => setAsk(null)} onYes={async () => { if (await go("refund", {}, "Refund recorded")) setAsk(null); }}>{o.payment_method === "online" ? "The full amount goes back to the customer's card through the payment gateway." : "This records that the cash was given back."}</Confirm>
-      <Confirm ask={ask === "cash" ? `Received ${money(o.total, o)} in cash?` : null} yes="Record cash" busy={busy} onClose={() => setAsk(null)} onYes={async () => { if (await go("record-cash", {}, "Cash recorded")) setAsk(null); }}>The order is marked as paid under your name.</Confirm>
+      <Confirm ask={ask === "cash" || ask === "finish" ? `Received ${money(o.total, o)} in cash?` : null} yes={ask === "finish" ? "Record cash and complete" : "Record cash"} busy={busy} onClose={() => setAsk(null)} onYes={async () => {
+        const finish = ask === "finish";
+        if (!(await go("record-cash", {}, "Cash recorded"))) return;
+        setAsk(null);
+        if (finish) await go("status", { status: "completed" }, `${o.number}: completed`);
+      }}>{ask === "finish" ? "A cash order is complete once it is paid. " : ""}The order is marked as paid under your name.</Confirm>
     </>
   );
 }

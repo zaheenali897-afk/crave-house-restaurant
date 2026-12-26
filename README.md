@@ -1,0 +1,201 @@
+# Crave House
+
+A fast-food restaurant shop: cinematic storefront, ordering, customer accounts and a dashboard that controls all of it.
+React 19 + TypeScript + Vite in `frontend/`, Django + Django REST Framework in `backend/`.
+In production Django serves both from one address.
+
+```
+backend/
+  apps/core         site, delivery and restaurant settings, picture library, starter content
+  apps/accounts     users, roles, addresses, password reset
+  apps/catalog      categories, products, sizes, add-ons
+  apps/promotions   coupons, promotions
+  apps/cart         basket and every price calculation
+  apps/orders       checkout, order workflow, payment gateways, emails
+  apps/reviews      customer reviews and approval
+  apps/content      homepage sections, links, banners
+  apps/manage       the dashboard's API
+  config/settings   base, development, production, test
+  starter/          pictures used by load_starter, with CREDITS.txt
+  tests/
+frontend/src/
+  home/ pages/ account/ components/ layout/    the shop
+  admin/                                       the dashboard, loaded only by staff
+deploy/             systemd and nginx files for a VPS
+tools/              the Blender script that rendered the hero burger
+Dockerfile  render.yaml  railway.json
+```
+
+## Run it locally
+
+You need Python 3.12 or newer and Node 20.19 or newer.
+
+Backend:
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py load_starter
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+On Windows, activate with `.venv\Scripts\activate`.
+
+Frontend, in a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open <http://localhost:5173>. The dashboard is at <http://localhost:5173/admin>.
+
+SQLite, cash payment and emails printed in the backend's terminal work with no configuration.
+
+- `load_starter` fills an empty shop with 28 sample dishes, pictures and homepage text. It stops if there is already content, and creates no orders, customers or reviews.
+- To see the production arrangement locally, run `npm run build` in `frontend/` and open <http://localhost:8000>.
+
+## The dashboard login
+
+`python manage.py createsuperuser` asks for an email, a name and a password, and creates an **owner**. Nothing is preset. Sign in at `/admin`.
+
+| Role | Can do |
+| --- | --- |
+| Owner | Everything, including settings and team |
+| Manager | Everything except settings and team |
+| Kitchen | Orders only |
+
+To add staff, let them sign up on the site, then give them a role under Settings, Team.
+
+## Configuration
+
+Local: copy `backend/.env.example` to `backend/.env`. On a host, enter the same names in its environment settings. `.env` is never committed.
+
+| Variable | In production |
+| --- | --- |
+| `DJANGO_SECRET_KEY` | Required. 40+ random characters |
+| `DATABASE_URL` | Required. PostgreSQL connection string |
+| `ALLOWED_HOSTS` | Your domains, comma separated. Render and Railway addresses are added automatically |
+| `SITE_URL` | Public address, such as `https://example.com`. Used in emails, payment links and search engines |
+| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | Needed for order emails and password resets |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Only for card payments |
+| `MEDIA_ROOT` or `S3_*` | Where uploads live. Must survive a deploy |
+| `TRUSTED_PROXY_COUNT` | `1` behind Render, Railway or nginx |
+
+Make a secret key:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(60))"
+```
+
+Name, logo, contact details, hours, fees, tax, currency and minimum order are set in the dashboard, not here.
+
+## Deploy
+
+`backend/start.sh` is the start command everywhere: it migrates the database, then starts Gunicorn. The health check is `/healthz`.
+
+### Render
+
+1. Push this repository to GitHub. In Render choose **New, Blueprint** and pick it. `render.yaml` creates the web service, a PostgreSQL database and a disk for uploads. These are paid plans.
+2. When the first deploy is live, open the service's **Shell** and run:
+
+```bash
+python manage.py load_starter
+```
+
+```bash
+python manage.py createsuperuser
+```
+
+3. Restart the service once. This hands the files made in the shell to the web process.
+4. For your own domain, add it in Render and set `ALLOWED_HOSTS` and `SITE_URL`.
+
+### Railway
+
+1. New project from the GitHub repository. `railway.json` selects the Dockerfile.
+2. Add a PostgreSQL service, and a volume on the web service mounted at `/data`.
+3. Set `DATABASE_URL` to `${{Postgres.DATABASE_URL}}`, plus `DJANGO_SECRET_KEY` and `TRUSTED_PROXY_COUNT=1`. Generate a domain under Networking and redeploy.
+4. Connect with `railway ssh`, run the two commands above, then restart once.
+
+### VPS (Ubuntu)
+
+Install Python 3.12+, Node 20.19+, PostgreSQL and nginx, and create a database. Then:
+
+```bash
+sudo useradd --system --create-home crave
+```
+
+```bash
+sudo git clone <your repository> /srv/crave-house
+```
+
+```bash
+cd /srv/crave-house/frontend && sudo npm ci && sudo npm run build
+```
+
+```bash
+cd /srv/crave-house/backend && sudo python3 -m venv .venv && sudo .venv/bin/pip install -r requirements.txt
+```
+
+Create `backend/.env` from `.env.example`, fill in the required values and add `DJANGO_SETTINGS_MODULE=config.settings.production`. Then:
+
+```bash
+sudo .venv/bin/python manage.py collectstatic --noinput
+```
+
+```bash
+sudo .venv/bin/python manage.py migrate
+```
+
+```bash
+sudo .venv/bin/python manage.py load_starter
+```
+
+```bash
+sudo .venv/bin/python manage.py createsuperuser
+```
+
+```bash
+sudo chown -R crave:www-data /srv/crave-house && sudo chmod 640 .env
+```
+
+Copy `deploy/crave-house.service` to `/etc/systemd/system/` and `deploy/nginx.conf` to `/etc/nginx/sites-available/crave-house`, put your domain in the second, link it into `sites-enabled`, then:
+
+```bash
+sudo systemctl enable --now crave-house && sudo systemctl reload nginx
+```
+
+```bash
+sudo certbot --nginx
+```
+
+### Frontend on its own host
+
+Normally unnecessary. If you want it: build with `VITE_API_URL=https://api.example.com` and `VITE_BASE=/`, publish `frontend/dist` with every path falling back to `index.html`, and set `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS` and `COOKIE_SAMESITE=None` on Django. Per-page titles for link previews are written by Django, so they are lost in this arrangement.
+
+## Card payments
+
+1. Set `STRIPE_SECRET_KEY`.
+2. In Stripe add a webhook to `https://your-domain/api/orders/webhooks/payment/` with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded` and `checkout.session.expired`. Put its signing secret in `STRIPE_WEBHOOK_SECRET`.
+3. Switch on card payment under Settings, Delivery and payment.
+
+An order becomes paid only when Stripe confirms it to the backend. Without a key, checkout offers cash only. Another provider is one class in `backend/apps/orders/gateways.py`.
+
+## Before you open
+
+The dashboard's overview lists what is missing. Replace the sample menu, prices and pictures: the photographs are temporary (sources in `backend/starter/CREDITS.txt`). Every picture and text on the homepage is under **Homepage** in the dashboard.
+
+## Checks
+
+```bash
+cd backend && python manage.py test --settings=config.settings.test --parallel
+```
+
+```bash
+cd frontend && npm run build
+```
