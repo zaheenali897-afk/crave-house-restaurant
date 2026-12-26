@@ -1,0 +1,24 @@
+# secrets and local data
+.env
+.env.*
+!.env.example
+*.sqlite3
+backend/media/
+backend/staticfiles/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# editors and systems
+.DS_Store
+.idea/
+.vscode/
+*.log

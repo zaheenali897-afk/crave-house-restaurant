@@ -1,0 +1,32 @@
+# Render Blueprint: one web service, one PostgreSQL database, one disk for uploaded pictures.
+databases:
+  - name: crave-house-db
+    databaseName: crave_house
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: crave-house
+    runtime: docker
+    plan: starter # disks need a paid plan; on the free plan use the S3_ variables for uploads
+    healthCheckPath: /healthz
+    disk:
+      name: media
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: crave-house-db, property: connectionString }
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: TRUSTED_PROXY_COUNT
+        value: "1"
+      # Asked for when the Blueprint is created. SITE_URL and ALLOWED_HOSTS can stay empty until you add a domain.
+      - { key: SITE_URL, sync: false }
+      - { key: ALLOWED_HOSTS, sync: false }
+      - { key: EMAIL_HOST, sync: false }
+      - { key: EMAIL_HOST_USER, sync: false }
+      - { key: EMAIL_HOST_PASSWORD, sync: false }
+      - { key: DEFAULT_FROM_EMAIL, sync: false }
+      - { key: STRIPE_SECRET_KEY, sync: false }
+      - { key: STRIPE_WEBHOOK_SECRET, sync: false }

@@ -1,0 +1,23 @@
+.card { position: relative; min-width: 0; }
+.photo { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--color-cream-2); }
+.photo[data-tall="true"] { aspect-ratio: 4 / 5; }
+.img, .second { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.img { transition: scale 900ms var(--ease-press); }
+/* The second photo is cut in from below, like opening the wrapper */
+.second { clip-path: inset(100% 0 0 0); transition: clip-path 620ms var(--ease-cut); }
+@media (hover: hover) {
+  .card:hover .img { scale: 1.045; }
+  .card:hover .second, .card:focus-within .second { clip-path: inset(0); }
+}
+.card[data-off="true"] .img { filter: grayscale(1); opacity: 0.6; }
+.label { position: absolute; left: 0; top: 0; padding: 0.4rem 0.75rem; background: var(--color-tomato); color: var(--color-paper); font-weight: 750; font-size: 0.875rem; line-height: 1.2; }
+.action { position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 2; }
+.card[data-off="true"] .action { right: 0; bottom: 0; padding: 0.4rem 0.75rem; background: var(--color-paper); }
+.add {
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-control);
+  background: var(--color-paper); color: var(--color-ink); transition: background var(--quick), color var(--quick), scale var(--quick);
+}
+.add:hover { background: var(--color-tomato); color: var(--color-paper); }
+.add:active { scale: 0.94; }
+/* The whole card is the link; the button sits above it */
+.cover::after { content: ""; position: absolute; inset: 0; z-index: 1; }

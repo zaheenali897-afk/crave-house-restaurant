@@ -1,0 +1,20 @@
+# /etc/systemd/system/crave-house.service
+[Unit]
+Description=Crave House
+After=network.target postgresql.service
+
+[Service]
+User=crave
+Group=www-data
+WorkingDirectory=/srv/crave-house/backend
+# Settings are read from /srv/crave-house/backend/.env
+Environment=DJANGO_SETTINGS_MODULE=config.settings.production BIND_HOST=127.0.0.1 PORT=8000
+Environment=PATH=/srv/crave-house/backend/.venv/bin:/usr/bin:/bin
+ExecStart=/bin/sh start.sh
+Restart=always
+RestartSec=3
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

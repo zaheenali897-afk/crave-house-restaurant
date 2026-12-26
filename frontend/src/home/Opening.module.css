@@ -1,0 +1,70 @@
+.scene { position: relative; background: var(--color-ink); color: var(--color-cream); --s: min(112svh, 64vw); --px: 72%; }
+.frame { position: relative; height: 100svh; min-height: 33rem; overflow: hidden; }
+.fill { position: absolute; inset: 0; }
+.table { background: var(--color-cream); clip-path: inset(100% 0 0 0); }
+
+/* Sized from the longest line and the number of lines, so any headline fills its space */
+.headline {
+  position: absolute; left: var(--gutter); top: calc(var(--bar) + 3svh); z-index: 1;
+  font-weight: 900; font-stretch: 125%; letter-spacing: -0.055em; line-height: 0.86;
+  font-size: min(calc(66vw / (var(--len) * 0.66)), calc(66svh / (var(--lines) * 0.86)));
+}
+.line { display: block; transform-origin: 0 100%; white-space: nowrap; }
+.headline :global(.rise) { padding-block: 0.1em 0.17em; margin-block: -0.1em -0.17em; }
+
+.stage { position: absolute; z-index: 2; width: var(--s); height: var(--s); left: var(--px); top: 53%; margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); will-change: transform; }
+.sheet { width: 100%; height: 100%; object-fit: contain; }
+.layer { position: absolute; inset: 0; visibility: hidden; will-change: transform; }
+
+.copyWrap { position: absolute; left: var(--gutter); bottom: clamp(1.5rem, 5svh, 4rem); z-index: 3; }
+.copy { display: grid; gap: 1.4rem; max-width: 27rem; font-size: clamp(1.0625rem, 1.25vw, 1.3rem); line-height: 1.45; font-weight: 520; }
+
+.labels { position: absolute; z-index: 3; width: calc(var(--s) * 0.6); height: calc(var(--s) * 0.6); left: 50%; top: 50%; translate: -50% -50%; pointer-events: none; }
+.labels li { position: absolute; display: flex; align-items: center; width: 62%; height: 0; }
+.labels li[data-side="right"] { left: 79%; }
+.labels li[data-side="left"] { right: 79%; flex-direction: row-reverse; text-align: right; }
+.labels svg:first-child { width: clamp(3rem, 7vw, 8rem); height: 12px; flex: none; }
+.labels li[data-side="left"] svg:first-child { rotate: 180deg; }
+.labels path { stroke: var(--color-cream); stroke-width: 1; stroke-dasharray: 1; fill: none; }
+.dot { position: absolute; width: 8px; height: 8px; left: -4px; fill: var(--color-tomato); }
+.labels li[data-side="left"] .dot { left: auto; right: -4px; }
+.labels [data-name] { padding-inline: 0.8rem; white-space: nowrap; }
+.labels strong { display: block; font-weight: 800; font-stretch: 112%; font-size: clamp(1rem, 1.35vw, 1.4rem); line-height: 1.1; letter-spacing: -0.02em; }
+.labels small { display: block; margin-top: 0.2rem; max-width: 15rem; white-space: normal; font-size: 0.9rem; line-height: 1.3; color: rgb(244 234 218 / 0.76); }
+.labels li[data-side="left"] small { margin-left: auto; }
+
+.info { position: absolute; left: var(--gutter); bottom: clamp(1.5rem, 5svh, 4rem); z-index: 4; display: grid; gap: 1rem; width: min(21rem, 25vw); }
+.info > * { visibility: hidden; }
+
+@media (max-width: 1199px) and (min-width: 900px) { .labels small { display: none; } }
+@media (max-width: 899px) {
+  .scene { --s: min(116vw, 66svh); --px: 50%; }
+  .stage { top: 58%; }
+  .headline { font-size: min(calc((100vw - 2 * var(--gutter)) / (var(--len) * 0.655)), calc(34svh / (var(--lines) * 0.86))); top: calc(var(--bar) + 2.5svh); }
+  .copy { gap: 1rem; font-size: 1.0625rem; max-width: 25rem; padding-right: var(--gutter); }
+  .labels { width: calc(var(--s) * 0.68); height: calc(var(--s) * 0.68); left: 36%; top: 41%; }
+  .labels li, .labels li[data-side="left"] { left: 72%; right: auto; flex-direction: row; text-align: left; width: auto; }
+  .labels li[data-side="left"] .dot { left: -4px; right: auto; }
+  .labels li[data-side="left"] svg:first-child { rotate: none; }
+  .labels svg:first-child { width: 8vw; }
+  .labels [data-name] { padding-inline: 0.45rem; }
+  .labels small { display: none; }
+  .info { width: auto; right: var(--gutter); gap: 0.65rem; bottom: 1.25rem; }
+  .info p { font-size: 1rem; line-height: 1.4; }
+}
+/* Laptops and phones held sideways */
+@media (max-height: 640px) and (min-width: 900px) { .info p { display: none; } }
+
+/* Reduced motion: nothing is pinned. The scene is a still, its words follow underneath. */
+.scene[data-calm="true"] .frame { height: auto; overflow: visible; }
+.scene[data-calm="true"] .frame::before { content: ""; display: block; height: 100svh; }
+.scene[data-calm="true"] .fill:first-child { bottom: auto; height: 100svh; }
+.scene[data-calm="true"] .stage { top: 53svh; }
+.scene[data-calm="true"] .copyWrap { bottom: auto; top: 100svh; transform: translateY(calc(-100% - 2rem)); }
+.scene[data-calm="true"] .labels { position: static; translate: none; width: auto; height: auto; padding: 4rem var(--gutter) 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.5rem; }
+.scene[data-calm="true"] .labels li { position: static; width: auto; height: auto; flex-direction: row; text-align: left; }
+.scene[data-calm="true"] .labels svg { display: none; }
+.scene[data-calm="true"] .labels small { margin: 0; display: block; }
+.scene[data-calm="true"] .labels [data-name] { padding: 0; white-space: normal; }
+.scene[data-calm="true"] .info { position: static; width: auto; max-width: 34rem; padding: 0 var(--gutter) 5rem; }
+.scene[data-calm="true"] .info > * { visibility: visible; }

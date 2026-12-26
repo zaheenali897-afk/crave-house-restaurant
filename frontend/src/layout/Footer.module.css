@@ -1,0 +1,4 @@
+.link { display: inline-block; padding: 0.4rem 0; color: var(--color-cream); text-decoration: underline transparent; text-underline-offset: 0.25em; transition: text-decoration-color var(--quick); }
+.link:hover { text-decoration-color: currentColor; }
+/* The name fills the width of the page and is cut by its lower edge */
+.name { padding-inline: calc(var(--gutter) * 0.5); font-size: calc(132vw / var(--n)); font-weight: 900; font-stretch: 125%; line-height: 0.72; letter-spacing: -0.055em; white-space: nowrap; text-align: center; transform-origin: bottom; color: var(--color-tomato); margin-bottom: -0.06em; }
