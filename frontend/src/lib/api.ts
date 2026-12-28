@@ -35,6 +35,8 @@ export async function api<T>(path: string, { method = "GET", body, signal }: Opt
   }
   if (response.status === 204) return undefined as T;
   const data = await response.json().catch(() => null);
+  // Some hosts refuse a large upload themselves, with a page instead of our error shape.
+  if (response.status === 413 && !data) throw new ApiError(413, { message: "That file is too big for the server. Try a smaller one.", code: "too_big" });
   if (!response.ok) throw new ApiError(response.status, data ?? {});
   return data as T;
 }

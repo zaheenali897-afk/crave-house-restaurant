@@ -80,8 +80,9 @@ TIME_ZONE = "UTC"
 USE_I18N = False
 USE_TZ = True
 
-# The built React app. Vite writes it here; WhiteNoise serves it.
-FRONTEND_DIST = Path(env("FRONTEND_DIST") or BASE_DIR.parent / "frontend" / "dist")
+# The built React app. Vite writes it to frontend/dist; on Vercel build_vercel.sh copies it to backend/web.
+ON_VERCEL = env_bool("VERCEL")
+FRONTEND_DIST = Path(env("FRONTEND_DIST") or (BASE_DIR / "web" if ON_VERCEL else BASE_DIR.parent / "frontend" / "dist"))
 
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
@@ -114,7 +115,8 @@ if env("S3_BUCKET"):
         },
     }
 
-MAX_UPLOAD_MB = env_int("MAX_UPLOAD_MB", 12)
+# Vercel turns away any request over 4.5 MB before Django sees it.
+MAX_UPLOAD_MB = env_int("MAX_UPLOAD_MB", 4 if ON_VERCEL else 12)
 DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 

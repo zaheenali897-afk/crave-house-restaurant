@@ -122,6 +122,18 @@ python manage.py createsuperuser
 3. Set `DATABASE_URL` to `${{Postgres.DATABASE_URL}}`, plus `DJANGO_SECRET_KEY` and `TRUSTED_PROXY_COUNT=1`. Generate a domain under Networking and redeploy.
 4. Connect with `railway ssh`, run the two commands above, then restart once.
 
+### Vercel
+
+One project serves the whole site. `backend/vercel.json` and `backend/build_vercel.sh` build the React app, put its files on Vercel's network and run Django as a function. Vercel stores no files, so it needs an outside PostgreSQL database and an S3-compatible bucket.
+
+1. Import the repository. Set **Root Directory** to `backend` and leave **Include files outside the root directory** on.
+2. Add these for Production: `DATABASE_URL`, `DJANGO_SECRET_KEY`, `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT_URL`, `S3_PUBLIC_DOMAIN`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` and `TRUSTED_PROXY_COUNT=1`. The build stops and names what is missing.
+3. Deploy. Every production build also runs the database migrations.
+4. Vercel has no shell. Put the same database and bucket values in `backend/.env` on your computer, then run `load_starter` and `createsuperuser` there.
+5. After adding your own domain, set `SITE_URL` and redeploy.
+
+Uploads are limited to 4 MB here, because Vercel refuses larger requests. `regions` in `vercel.json` is Singapore; choose the one nearest your database.
+
 ### VPS (Ubuntu)
 
 Install Python 3.12+, Node 20.19+, PostgreSQL and nginx, and create a database. Then:

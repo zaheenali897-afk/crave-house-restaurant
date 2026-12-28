@@ -5,6 +5,7 @@ from .base import *  # noqa: F403
 from .base import (
     CORS_ALLOWED_ORIGINS,
     CSRF_TRUSTED_ORIGINS,
+    ON_VERCEL,
     SITE_URL,
     STORAGES,
     env,
@@ -20,9 +21,17 @@ if len(SECRET_KEY) < 40:
     raise ImproperlyConfigured("Set DJANGO_SECRET_KEY to a random value of at least 40 characters.")
 if not env("DATABASE_URL"):
     raise ImproperlyConfigured("Set DATABASE_URL to your PostgreSQL connection string.")
+if ON_VERCEL:
+    _missing = [n for n in ("S3_BUCKET", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY") if not env(n)]
+    if _missing:
+        raise ImproperlyConfigured(f"Vercel keeps no uploaded files, so pictures need a bucket. Set {', '.join(_missing)}.")
 
-# Render and Railway announce the service's own address, so the first deploy works before a domain is added.
-_platform_hosts = [h for h in (env("RENDER_EXTERNAL_HOSTNAME"), env("RAILWAY_PUBLIC_DOMAIN")) if h]
+# These hosts announce the service's own address, so the first deploy works before a domain is added.
+_platform_names = (
+    "RENDER_EXTERNAL_HOSTNAME", "RAILWAY_PUBLIC_DOMAIN",
+    "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL", "VERCEL_URL",
+)
+_platform_hosts = [h for h in map(env, _platform_names) if h]
 ALLOWED_HOSTS = [*env_list("ALLOWED_HOSTS"), *_platform_hosts]
 if not ALLOWED_HOSTS:
     raise ImproperlyConfigured("Set ALLOWED_HOSTS to your domain name(s), separated by commas.")

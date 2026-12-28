@@ -5,6 +5,8 @@
 *.sqlite3
 backend/media/
 backend/staticfiles/
+backend/web/
+.vercel/
 
 # python
 __pycache__/
