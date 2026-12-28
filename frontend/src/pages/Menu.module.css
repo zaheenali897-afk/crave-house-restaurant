@@ -1,11 +1,11 @@
-.bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: stretch; background: var(--color-cream); border-block: 1px solid rgb(23 18 14 / 0.16); }
-.tabs { flex: 1; display: flex; overflow-x: auto; scrollbar-width: none; padding-left: calc(var(--gutter) - 0.9rem); }
-.tab { position: relative; flex: none; min-height: 3.5rem; padding: 0 0.9rem; font-weight: 680; white-space: nowrap; }
+.bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: stretch; border-block: 1px solid color-mix(in srgb, var(--color-fg) 16%, transparent); }
+.tabs { flex: 1; display: flex; overflow-x: auto; scrollbar-width: none; padding-left: calc(var(--gutter) - 1rem); }
+.tab { position: relative; flex: none; min-height: 3.5rem; padding: 0 1rem; font-weight: var(--font-weight-medium); white-space: nowrap; }
 .tab[aria-pressed="false"] { opacity: 0.68; }
 .tab:hover { opacity: 1; }
-.mark { position: absolute; inset: auto 0.9rem 0; height: 4px; background: var(--color-tomato); }
-.filter { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0 var(--gutter) 0 1.1rem; font-weight: 680; border-left: 1px solid rgb(23 18 14 / 0.16); }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 0.9rem; }
+.mark { position: absolute; inset: auto 1rem 0; height: 4px; background: var(--color-red); }
+.filter { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0 var(--gutter) 0 1rem; font-weight: var(--font-weight-medium); border-left: 1px solid color-mix(in srgb, var(--color-fg) 16%, transparent); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1rem; }
 @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 1.5rem; } }
 @media (min-width: 1280px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.5rem 1.75rem; } }
 @media (max-width: 480px) { .filter { padding-inline: 1rem; } .filter span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

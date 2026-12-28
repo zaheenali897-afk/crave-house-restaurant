@@ -6,9 +6,9 @@ export function Quantity({ value, onChange, label, min = 1, max = 30, small, dis
   const size = small ? "h-11 w-10" : "h-13 w-11 sm:w-12";
   return (
     <div role="group" aria-label={label} className="inline-flex items-center rounded-control border-[1.5px] border-current/25">
-      <button type="button" className={`${size} grid place-items-center disabled:opacity-35`} onClick={() => onChange(value - 1)} disabled={disabled || value <= min} aria-label="One less"><Minus size={17} /></button>
+      <button type="button" className={`${size} grid place-items-center disabled:opacity-35`} onClick={() => onChange(value - 1)} disabled={disabled || value <= min} aria-label="One less"><Minus size={16} /></button>
       <output className="figure w-7 text-center text-lg" aria-live="polite">{value}</output>
-      <button type="button" className={`${size} grid place-items-center disabled:opacity-35`} onClick={() => onChange(value + 1)} disabled={disabled || value >= max} aria-label="One more"><Plus size={17} /></button>
+      <button type="button" className={`${size} grid place-items-center disabled:opacity-35`} onClick={() => onChange(value + 1)} disabled={disabled || value >= max} aria-label="One more"><Plus size={16} /></button>
     </div>
   );
 }

@@ -26,10 +26,10 @@ export function Dialog({ open, onClose, title, children, footer, kind = "center"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       {open && (
-        <div className={css.panel} data-lenis-prevent>
+        <div className={`${css.panel} ${kind === "bare" ? "" : "glass-dark"}`} data-lenis-prevent>
           <header className={hideTitle ? css.floating : css.head}>
             {!hideTitle && <h2 className="display display-sm">{title}</h2>}
-            <button type="button" className="icon-btn" onClick={onClose} aria-label="Close"><X size={22} /></button>
+            <button type="button" className="icon-btn" onClick={onClose} aria-label="Close"><X size={20} /></button>
           </header>
           <div className={css.body}>{children}</div>
           {footer && <footer className={css.foot}>{footer}</footer>}

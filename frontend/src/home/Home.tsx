@@ -67,7 +67,7 @@ export default function Home() {
     return () => { clearTimeout(timer); watch.disconnect(); added.disconnect(); };
   }, [data]);
   if (error && !data) return <Failed error={error} retry={refetch} />;
-  if (!data) return <div className="min-h-screen bg-ink" role="status" aria-label="Loading" />;
+  if (!data) return <div className="min-h-screen bg-deep" role="status" aria-label="Loading" />;
   const [first, ...others] = data.sections;
   const draw = (section: HomeSection) => {
     const Section = KINDS[section.kind];

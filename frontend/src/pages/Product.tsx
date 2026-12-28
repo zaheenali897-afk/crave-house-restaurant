@@ -46,23 +46,23 @@ function View({ data: { product, related, reviews, rating } }: { data: Data }) {
     <article>
       <div className="grid lg:grid-cols-[1.25fr_1fr]">
         <div className="lg:sticky lg:top-0 lg:h-screen lg:self-start">
-          <div className="relative h-[62svh] overflow-hidden bg-cream-2 lg:h-full">
+          <div className="relative h-[62svh] overflow-hidden bg-raised lg:h-full">
             {images.map((image, i) => (
               <div key={image.id} className="absolute inset-0 transition-[clip-path] duration-700 ease-cut" style={{ clipPath: i <= index ? "inset(0)" : "inset(0 0 0 100%)" }} aria-hidden={i !== index}>
                 <Picture image={image} alt={image.alt || product.name} sizes="(min-width: 1024px) 56vw, 100vw" priority={i === 0} className="h-full w-full object-cover" />
               </div>
             ))}
-            {images.length > 0 && <button type="button" className="icon-btn absolute right-4 bottom-4 !bg-paper" onClick={() => setZoom(true)} aria-label="See the photo in full"><Expand size={20} /></button>}
+            {images.length > 0 && <button type="button" className="icon-btn glass absolute right-4 bottom-4" onClick={() => setZoom(true)} aria-label="See the photo in full"><Expand size={20} /></button>}
             {images.length > 1 && (
               <ul className="absolute bottom-4 left-4 flex gap-2" aria-label="Photos">
-                {images.map((image, i) => <li key={image.id}><button type="button" onClick={() => setShown(i)} aria-label={`Photo ${i + 1}`} aria-current={i === index} className={`block border-2 ${i === index ? "border-paper" : "border-transparent opacity-80 hover:opacity-100"}`}><Picture image={image} alt="" sizes="64px" className="h-14 w-14 object-cover sm:h-16 sm:w-16" /></button></li>)}
+                {images.map((image, i) => <li key={image.id}><button type="button" onClick={() => setShown(i)} aria-label={`Photo ${i + 1}`} aria-current={i === index} className={`block border-2 ${i === index ? "border-fg" : "border-transparent opacity-80 hover:opacity-100"}`}><Picture image={image} alt="" sizes="64px" className="h-14 w-14 object-cover sm:h-16 sm:w-16" /></button></li>)}
               </ul>
             )}
           </div>
         </div>
         <div className="grid content-start gap-8 px-[var(--gutter)] pt-9 pb-16 lg:px-[4.5vw] lg:pt-[calc(var(--head)+3rem)]">
           <div>
-            <Link to={`/menu?category=${product.category.slug}`} className="link inline-block py-1 font-semibold">{product.category.name}</Link>
+            <Link to={`/menu?category=${product.category.slug}`} className="link inline-block py-1 font-medium">{product.category.name}</Link>
             <Rise text={product.name} as="h1" className="display display-lg mt-3" now by="word" />
             {product.summary && <p className="mt-4 text-xl leading-snug">{product.summary}</p>}
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -74,7 +74,7 @@ function View({ data: { product, related, reviews, rating } }: { data: Data }) {
           </div>
           <SizePicker product={product} buy={buy} />
           <AddonPicker product={product} buy={buy} />
-          <div className="sticky bottom-0 z-20 -mx-[var(--gutter)] bg-cream px-[var(--gutter)] py-3 lg:static lg:mx-0 lg:p-0"><BuyBar product={product} buy={buy} /></div>
+          <div className="sticky bottom-0 z-20 -mx-[var(--gutter)] bg-ground px-[var(--gutter)] py-3 lg:static lg:mx-0 lg:p-0"><BuyBar product={product} buy={buy} /></div>
           <p className="muted -mt-3">{delivery.delivery_enabled ? "Usually at your door" : "Usually ready to collect"} in about {minutes} minutes.</p>
           <div className="border-t rule">
             {product.description && <Fold title="About this dish" open>{product.description}</Fold>}
@@ -104,8 +104,8 @@ function View({ data: { product, related, reviews, rating } }: { data: Data }) {
           onKeyDown={(e) => { if (e.key === "ArrowRight") setShown((index + 1) % images.length); if (e.key === "ArrowLeft") setShown((index - 1 + images.length) % images.length); }}>
           <Picture image={images[index]} alt={images[index]?.alt || product.name} sizes="100vw" priority className="max-h-[calc(100dvh-2rem)] w-auto max-w-full object-contain" />
           {images.length > 1 && <div className="absolute inset-x-4 bottom-4 flex justify-center gap-2">
-            <button type="button" className="icon-btn !bg-paper !text-ink" onClick={() => setShown((index - 1 + images.length) % images.length)} aria-label="Previous photo"><ArrowLeft size={20} /></button>
-            <button type="button" className="icon-btn !bg-paper !text-ink" onClick={() => setShown((index + 1) % images.length)} aria-label="Next photo"><ArrowRight size={20} /></button>
+            <button type="button" className="icon-btn glass" onClick={() => setShown((index - 1 + images.length) % images.length)} aria-label="Previous photo"><ArrowLeft size={20} /></button>
+            <button type="button" className="icon-btn glass" onClick={() => setShown((index + 1) % images.length)} aria-label="Next photo"><ArrowRight size={20} /></button>
           </div>}
         </div>
       </Dialog>

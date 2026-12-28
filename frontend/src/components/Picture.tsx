@@ -15,7 +15,7 @@ type Props = {
 export const srcSet = (image: Data) => image.sources.map((s) => `${fileUrl(s.url)} ${s.w}w`).join(", ");
 
 export function Picture({ image, sizes, alt, className = "", style, priority = false }: Props) {
-  if (!image) return <span aria-hidden className={`block bg-cream-2 ${className}`} style={style} />;
+  if (!image) return <span aria-hidden className={`block bg-raised ${className}`} style={style} />;
   return (
     <img
       src={fileUrl(image.src)} srcSet={srcSet(image)} sizes={sizes} width={image.width} height={image.height}

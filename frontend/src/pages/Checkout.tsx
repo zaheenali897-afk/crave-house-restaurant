@@ -75,7 +75,7 @@ export default function Checkout() {
     <form ref={formRef} onSubmit={submit} className="wrap grid gap-12 pt-[calc(var(--head)+3rem)] pb-[var(--section)] lg:grid-cols-[1.4fr_1fr] lg:gap-20">
       <div className="grid content-start gap-11">
         <h1 className="display display-lg">Checkout</h1>
-        {!user && <p className="-mt-6">Ordering as a guest. <Link className="link font-semibold" to="/login?next=/checkout">Sign in</Link> to use a saved address.</p>}
+        {!user && <p className="-mt-6">Ordering as a guest. <Link className="link font-medium" to="/login?next=/checkout">Sign in</Link> to use a saved address.</p>}
         <FulfilmentPick value={cart.fulfilment} />
 
         <fieldset className="grid gap-5 sm:grid-cols-2">
@@ -90,7 +90,7 @@ export default function Checkout() {
             <legend className="display display-sm mb-5">Where to?</legend>
             {addresses && addresses.length > 0 && (
               <div className="flex flex-wrap gap-2 sm:col-span-2">
-                {addresses.map((a) => <button key={a.id} type="button" className={`btn btn-sm ${form.address === a.line && form.city === a.city ? "btn-ink" : "btn-line"}`} onClick={() => setForm({ ...form, address: a.line, city: a.city, delivery_instructions: a.instructions })}>{a.label}</button>)}
+                {addresses.map((a) => <button key={a.id} type="button" className={`btn btn-sm ${form.address === a.line && form.city === a.city ? "btn-dark" : "btn-line"}`} onClick={() => setForm({ ...form, address: a.line, city: a.city, delivery_instructions: a.instructions })}>{a.label}</button>)}
               </div>
             )}
             <Input label="Address" autoComplete="street-address" required maxLength={240} wrap="sm:col-span-2" {...bind("address")} />
@@ -104,7 +104,7 @@ export default function Checkout() {
         <fieldset className="grid gap-3">
           <legend className="display display-sm mb-5">How would you like to pay?</legend>
           {([["cash", isDelivery ? "Cash on delivery" : "Cash at pickup", "Pay when you get your food."], ["online", "Card", "You finish on our payment partner's secure page."]] as const).filter(([key]) => pay[key]).map(([key, label, note]) => (
-            <label key={key} className={`flex items-start gap-3.5 rounded-control p-4 ${method === key ? "bg-paper shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1.5px_rgb(23_18_14/0.22)]"}`}>
+            <label key={key} className={`flex items-start gap-4 rounded-control p-4 ${method === key ? "glass shadow-[inset_0_0_0_2px_var(--color-fg)]" : "shadow-[inset_0_0_0_1.5px_color-mix(in_srgb,_var(--color-fg)_22%,_transparent)]"}`}>
               <input type="radio" name="payment" className="check" checked={method === key} onChange={() => setMethod(key)} /><span><strong className="font-bold">{label}</strong><span className="muted block text-[0.9688rem]">{note}</span></span>
             </label>
           ))}
@@ -112,10 +112,10 @@ export default function Checkout() {
         </fieldset>
       </div>
 
-      <aside className="grid h-fit gap-6 bg-paper p-6 sm:p-8 lg:sticky lg:top-24" aria-label="Order summary">
+      <aside className="grid h-fit gap-6 glass p-6 sm:p-8 lg:sticky lg:top-24" aria-label="Order summary">
         <ul className="grid max-h-[38vh] gap-4 overflow-y-auto" data-lenis-prevent>
           {cart.lines.map((l) => (
-            <li key={l.id} className="grid grid-cols-[3.5rem_1fr_auto] gap-3.5 leading-snug">
+            <li key={l.id} className="grid grid-cols-[3.5rem_1fr_auto] gap-4 leading-snug">
               <Picture image={l.image} alt="" sizes="56px" className="aspect-square w-full object-cover" />
               <div><p className="font-bold">{l.quantity} × {l.product.name}</p><p className="muted text-[0.9063rem]">{[l.variation?.name, ...l.addons.map((a) => a.name)].filter(Boolean).join(", ")}</p>{l.issue && <p className="field-error">{l.issue}</p>}</div>
               <span className="figure">{money(l.total)}</span>

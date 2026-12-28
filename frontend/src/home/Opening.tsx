@@ -1,23 +1,22 @@
-import { useMemo, type CSSProperties } from "react";
-import { Go } from "@/components/Go";
-import { Magnet } from "@/components/Magnet";
+import { useMemo } from "react";
 import { Picture } from "@/components/Picture";
 import { CALM, gsap, MOVES, ScrollTrigger, useMotion, WIDE } from "@/lib/motion";
-import type { HomeSection, Picture as Image } from "@/lib/types";
+import type { HomeSection } from "@/lib/types";
+import { Film } from "./Film";
 import css from "./Opening.module.css";
+import { Copy, drawLabels, Headline, Info, LayerLabel, setHeadline, type Layer } from "./opening-parts";
 
-type Layer = { name: string; note: string; image: Image | null; shift: number; anchor: number };
+/** The rendered film, or the owner's own pictures taken apart. The dashboard decides. */
+export const Opening = ({ section }: { section: HomeSection }) => (section.content.film === false ? <Pictures section={section} /> : <Film section={section} />);
 
 /**
  * Two timelines share this scene and never touch the same element:
  * the entrance (plays once, on [data-in]) and the camera move (tied to the scrollbar, on [data-cam]).
  */
-export function Opening({ section }: { section: HomeSection }) {
+function Pictures({ section }: { section: HomeSection }) {
   const c = section.content;
   const layers: Layer[] = (c.layers ?? []).filter((l: Layer) => l.image);
-  const words: string[] = c.headline.split(/\s+/);
-  const lines = words.length <= 3 ? words : [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")];
-  const fit = { "--len": Math.max(...lines.map((l) => l.length)), "--lines": lines.length } as CSSProperties;
+  const { lines, fit } = setHeadline(c.headline);
   const order = useMemo(() => layers.map((_, i) => i).reverse(), [layers.length]);
 
   const ref = useMotion<HTMLElement>((scope, media) => {
@@ -52,7 +51,6 @@ export function Opening({ section }: { section: HomeSection }) {
         scrollTrigger: {
           trigger: scope, start: "top top", end: () => `+=${innerHeight * (wide ? 4.2 : 3.4)}`, pin: true, scrub: wide ? 0.7 : 0.4,
           anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 10,
-          onUpdate: (self) => { scope.dataset.tone = self.progress > 0.93 ? "light" : "dark"; },
         },
       });
 
@@ -71,13 +69,7 @@ export function Opening({ section }: { section: HomeSection }) {
           .to(stage, { x: aside, scale: open, duration: 1.5, ease: "power2.inOut" }, 1.3);
         order.forEach((i, n) => film.to(sheets[i], { yPercent: layers[i].shift, duration: 1.25, ease: "power2.inOut" }, 1.3 + n * 0.035));
         // 3. Lines draw out, names follow.
-        labels.forEach((label, n) => {
-          film
-            .set(label, { autoAlpha: 1 }, 2.42 + n * 0.07)
-            .fromTo(label.querySelector("path"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power1.out" }, 2.45 + n * 0.07)
-            .fromTo(label.querySelector("circle"), { scale: 0, transformOrigin: "center" }, { scale: 1, duration: 0.2 }, 2.42 + n * 0.07)
-            .fromTo(label.querySelector("[data-name]"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power1.out" }, 2.62 + n * 0.07);
-        });
+        drawLabels(film, labels as HTMLElement[], 2.42);
         film
           .fromTo(q("[data-cam=info] > *"), { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.1, ease: "power2.out" }, 2.3)
           // 4. Everything returns and the burger is whole again.
@@ -92,7 +84,7 @@ export function Opening({ section }: { section: HomeSection }) {
           .to(stage, { scaleY: 0.955, scaleX: 1.05, duration: 0.12, ease: "power2.out" }, 5.44)
           .to(stage, { scaleY: 1.02, scaleX: 1.02, duration: 0.2, ease: "power2.inOut" }, 5.56);
       }
-      // 5. The table comes up under it and the page goes on from there.
+      // 5. The dark comes up behind it and the page goes on from there.
       film
         .fromTo(q("[data-cam=table]"), { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "power2.inOut" }, 5.75)
         .to(stage, { scale: 0.8, y: () => scope.offsetHeight * 0.54 - stage.offsetTop - stage.offsetHeight / 2, duration: 0.8, ease: "power2.inOut" }, 5.75);
@@ -101,7 +93,7 @@ export function Opening({ section }: { section: HomeSection }) {
       const refresh = () => ScrollTrigger.refresh();
       const late = images.filter((img) => !img.complete);
       late.at(-1)?.addEventListener("load", refresh, { once: true });
-      return () => { late.at(-1)?.removeEventListener("load", refresh); delete scope.dataset.tone; };
+      return () => { late.at(-1)?.removeEventListener("load", refresh); };
     });
 
     media.add(CALM, () => { scope.dataset.calm = "true"; return () => { delete scope.dataset.calm; }; });
@@ -111,16 +103,9 @@ export function Opening({ section }: { section: HomeSection }) {
   return (
     <section ref={ref} data-opening className={css.scene} style={fit}>
       <div className={css.frame}>
-        <div data-cam="pour" className={css.fill}><div data-in="pour" className={`${css.fill} bg-tomato`} /></div>
+        <div data-cam="pour" className={css.fill}><div data-in="pour" className={`${css.fill} bg-red`} /></div>
         <div data-cam="table" className={`${css.fill} ${css.table}`} />
-        <h1 className={css.headline}>
-          <span className="sr-only">{c.headline}</span>
-          {lines.map((line, i) => (
-            <span key={i} data-cam="headline" aria-hidden className={css.line}>
-              {Array.from(line).map((letter, n) => <span key={n} className="rise"><span data-in="letter">{letter === " " ? "\u00a0" : letter}</span></span>)}
-            </span>
-          ))}
-        </h1>
+        <Headline text={c.headline} lines={lines} />
 
         <div data-cam="stage" className={css.stage}>
           <div data-in="burger" className="absolute inset-0">
@@ -129,32 +114,13 @@ export function Opening({ section }: { section: HomeSection }) {
           {/* Painted bottom layer first, so the crown lies on top */}
           {order.map((i) => <div key={i} data-cam="layer" data-index={i} className={css.layer}><Picture image={layers[i].image} alt="" sizes={size} className={css.sheet} /></div>)}
         </div>
-        <div data-cam="copy" className={css.copyWrap}>
-          <div data-in="copy" className={css.copy}>
-            {c.description && <p>{c.description}</p>}
-            <div className="flex flex-wrap gap-3">
-              {c.primary_label && <Magnet><Go to={c.primary_link || "/menu"} className="btn btn-ink">{c.primary_label}</Go></Magnet>}
-              {c.secondary_label && <Magnet><Go to={c.secondary_link || "/menu"} className="btn btn-line-light">{c.secondary_label}</Go></Magnet>}
-            </div>
-          </div>
-        </div>
-
+        <Copy content={c} main="btn btn-light" />
         {layers.length > 0 && (
           <ul className={css.labels}>
-            {layers.map((layer, i) => layer.name && (
-              <li key={i} data-cam="label" style={{ top: `${layer.anchor + layer.shift}%` }}>
-                <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden><path d="M2 6H100" pathLength={1} vectorEffect="non-scaling-stroke" /></svg>
-                <svg viewBox="0 0 10 10" aria-hidden className={css.dot}><circle cx="5" cy="5" r="4" /></svg>
-                <span data-name><strong>{layer.name}</strong>{layer.note && <small>{layer.note}</small>}</span>
-              </li>
-            ))}
+            {layers.map((layer, i) => layer.name && <LayerLabel key={i} layer={layer} style={{ top: `${layer.anchor + layer.shift}%` }} />)}
           </ul>
         )}
-        <div data-cam="info" className={css.info}>
-          {c.scene_title && <h2 className="display">{c.scene_title}</h2>}
-          {c.scene_text && <p>{c.scene_text}</p>}
-          {c.scene_link_label && <div><Go to={c.scene_link || "/menu"} className="btn">{c.scene_link_label}</Go></div>}
-        </div>
+        <Info content={c} />
       </div>
     </section>
   );

@@ -1,27 +1,30 @@
-.header { position: fixed; inset: 0 0 auto; z-index: 40; color: var(--color-cream); transition: translate var(--steady) var(--ease-press), color var(--quick); }
+.header { position: fixed; inset: 0 0 auto; z-index: 40; color: var(--color-fg); transition: translate var(--steady) var(--ease-press), color var(--quick); }
 .header[data-hidden="true"]:not(:focus-within) { translate: 0 -100%; }
-.header::before { content: ""; position: absolute; inset: 0; background: var(--color-cream); transform: scaleY(0); transform-origin: top; transition: transform var(--steady) var(--ease-press); }
-.header[data-solid="true"] { color: var(--color-ink); }
-.header[data-solid="true"]::before { transform: none; }
-.header[data-open="true"] { color: var(--color-cream); }
-.strip { position: relative; padding: 0.45rem var(--gutter); background: var(--color-ink); color: var(--color-cream); text-align: center; font-size: 0.9063rem; font-weight: 650; line-height: 1.35; z-index: 3; }
+/* A sheet of glass slides in once the page moves under the bar. On ::before, so the menu inside stays fixed to the screen. */
+.header::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity var(--steady) var(--ease-press);
+  background: linear-gradient(color-mix(in srgb, var(--color-glint) 9%, transparent), color-mix(in srgb, var(--color-glint) 3%, transparent)), color-mix(in srgb, var(--color-smoke) 62%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-glint) 16%, transparent);
+}
+.header[data-solid="true"]::before { opacity: 1; }
+.strip { position: relative; padding: 0.5rem var(--gutter); background: var(--color-red); color: var(--color-fg); text-align: center; font-size: 0.9063rem; font-weight: var(--font-weight-medium); line-height: 1.25rem; z-index: 3; }
 .bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: var(--bar); padding-inline: var(--gutter); }
 .links { display: none; gap: clamp(1.25rem, 2.2vw, 2.25rem); }
 @media (min-width: 1024px) { .links { display: flex; } }
-.link { display: block; padding: 0.6rem 0; font-weight: 640; font-size: 1rem; }
-.line { position: absolute; left: 0; right: 0; bottom: 0.3rem; height: 3px; background: var(--color-tomato); }
+.link { display: block; padding: 0.5rem 0; font-weight: var(--font-weight-medium); font-size: 1rem; }
+.line { position: absolute; left: 0; right: 0; bottom: 0.25rem; height: 3px; background: var(--color-red); }
 .header[data-solid="false"] .line { background: currentColor; }
-.basket { display: inline-flex; align-items: center; gap: 0.45rem; min-width: 2.75rem; height: 2.75rem; padding: 0 0.7rem; border-radius: var(--radius-control); transition: background var(--quick); }
+.basket { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 2.75rem; height: 2.75rem; padding: 0 0.75rem; border-radius: var(--radius-control); transition: background var(--quick); }
 .basket:hover { background: color-mix(in srgb, currentColor 11%, transparent); }
 .sheet {
   position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; height: 100dvh; overflow-y: auto;
-  padding: calc(var(--bar) + 3.5rem) var(--gutter) max(1.5rem, env(safe-area-inset-bottom)); background: var(--color-tomato); color: var(--color-cream);
+  padding: calc(var(--bar) + 3.5rem) var(--gutter) max(1.5rem, env(safe-area-inset-bottom)); background: var(--color-red); color: var(--color-fg);
   clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 520ms var(--ease-cut), visibility 0s 520ms;
 }
 .header[data-open="true"] .sheet { clip-path: inset(0); visibility: visible; transition-delay: 0s; }
 .header[data-open="true"] .bar > :global(.z-10) { z-index: 10; }
 .header[data-open="true"] .bar svg { color: inherit; }
-.sheet li { border-bottom: 1px solid rgb(244 234 218 / 0.28); }
-.sheet li a { display: block; padding: 0.85rem 0; font-weight: 880; font-stretch: 118%; letter-spacing: -0.035em; font-size: clamp(2rem, 10vw, 3.25rem); line-height: 1; opacity: 0; translate: 0 1.5rem; transition: opacity 300ms, translate 500ms var(--ease-press); }
+.sheet li { border-bottom: 1px solid color-mix(in srgb, var(--color-fg) 28%, transparent); }
+.sheet li a { display: block; padding: 0.75rem 0; font-weight: var(--font-weight-black); font-stretch: 118%; letter-spacing: -0.035em; font-size: clamp(2rem, 10vw, 3.25rem); line-height: 1; opacity: 0; translate: 0 1.5rem; transition: opacity 300ms, translate 500ms var(--ease-press); }
 .header[data-open="true"] .sheet li a { opacity: 1; translate: 0 0; transition-delay: calc(180ms + var(--i) * 45ms); }
 @media (min-width: 1024px) { .sheet { display: none; } }

@@ -26,6 +26,10 @@ def number(name, label, low, high, default, help=""):
     return {"name": name, "type": "number", "label": label, "min": low, "max": high, "default": default, "help": help}
 
 
+def switch(name, label, default, help=""):
+    return {"name": name, "type": "switch", "label": label, "default": default, "help": help}
+
+
 def items(name, label, item_label, fields, limit, help=""):
     return {"name": name, "type": "list", "label": label, "item_label": item_label, "fields": fields, "max": limit, "help": help}
 
@@ -36,7 +40,7 @@ TEXT = area("text", "Text", 400)
 SECTION_TYPES = {
     "hero": {
         "label": "Opening scene",
-        "description": "The full-screen opening and the burger that comes apart as the visitor scrolls.",
+        "description": "The full-screen opening: a burger that comes apart as the visitor scrolls. Layer names show in both versions.",
         "fields": [
             text("headline", "Headline", 40, "Two to four short words look best.", True),
             area("description", "Text under the headline", 220),
@@ -44,6 +48,8 @@ SECTION_TYPES = {
             link("primary_link", "Main button goes to"),
             text("secondary_label", "Second button", 30),
             link("secondary_link", "Second button goes to"),
+            switch("film", "Play the glass dome film", True,
+                   "The rendered 3D film of the House Stack. Turn it off to use your own burger and layer pictures below."),
             image("burger", "Whole burger", "Transparent PNG or WebP, 1600 px or wider. Same canvas size as the layers below."),
             text("scene_title", "Heading while the burger opens", 60),
             area("scene_text", "Text while the burger opens", 260),
@@ -173,6 +179,12 @@ def _clean_value(spec, value, known):
         if pk not in known:
             raise serializers.ValidationError("That picture is no longer in the library.")
         return pk
+    if kind == "switch":
+        if value in (None, ""):
+            return spec["default"]
+        if not isinstance(value, bool):
+            raise serializers.ValidationError("Turn this on or off.")
+        return value
     if kind == "number":
         if value in (None, ""):
             return spec["default"]

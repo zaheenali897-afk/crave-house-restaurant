@@ -26,7 +26,7 @@ export function Toasts() {
     <div className="no-print pointer-events-none fixed inset-x-4 bottom-4 z-[80] grid justify-items-end gap-2" role="status" aria-live="polite">
       <AnimatePresence>
         {list.map((t) => (
-          <motion.div key={t.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={`pointer-events-auto flex max-w-md items-center gap-3 rounded-control py-2 pr-2 pl-4 font-medium shadow-lift ${t.bad ? "bg-tomato-deep text-white" : "bg-ink text-cream"}`}>
+          <motion.div key={t.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={`pointer-events-auto flex max-w-md items-center gap-3 rounded-control py-2 pr-2 pl-4 font-medium shadow-lift ${t.bad ? "bg-red-deep text-fg" : "bg-fg text-ground"}`}>
             {t.link ? <Link to={t.link} className="link py-1">{t.text}</Link> : <span className="py-1">{t.text}</span>}
             <button type="button" className="icon-btn" onClick={() => dismiss(t.id)} aria-label="Dismiss"><X size={16} /></button>
           </motion.div>
@@ -71,7 +71,7 @@ export function Head({ title, back, children, note }: { title: string; back?: { 
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
         {back && <Link to={back.to} className="link no-print inline-block pb-1 font-medium">{back.label}</Link>}
-        <h1 className="text-[1.75rem] leading-tight font-[820] tracking-[-0.03em]" style={{ fontStretch: "108%" }}>{title}</h1>
+        <h1 className="text-[1.75rem] leading-tight font-black tracking-[-0.03em]" style={{ fontStretch: "108%" }}>{title}</h1>
         {note && <p className="muted mt-1 max-w-2xl">{note}</p>}
       </div>
       {children && <div className="no-print flex flex-wrap items-center gap-2">{children}</div>}
@@ -86,7 +86,7 @@ export const Panel = ({ title, note, children, className = "", action }: { title
 );
 export const FormPanel = ({ title, note, children }: { title: string; note?: ReactNode; children: ReactNode }) => <Panel title={title} note={note}><div className="grid gap-5 p-5 pt-3 sm:grid-cols-2">{children}</div></Panel>;
 
-const TONES: Record<string, string> = { pending: "#d98a12", confirmed: "#35607d", preparing: "#35607d", ready: "#6b2a4c", out_for_delivery: "#6b2a4c", completed: "#3f6d33", cancelled: "#a5230f", unpaid: "#d98a12", paid: "#3f6d33", failed: "#a5230f", refunded: "#6d6459", approved: "#3f6d33", rejected: "#a5230f", good: "#3f6d33", bad: "#a5230f", quiet: "#8a7f72", warn: "#d98a12" };
+const TONES: Record<string, string> = { pending: "#e6a23c", confirmed: "#7db2d6", preparing: "#7db2d6", ready: "#c79be0", out_for_delivery: "#c79be0", completed: "#67b36c", cancelled: "#ff5257", unpaid: "#e6a23c", paid: "#67b36c", failed: "#ff5257", refunded: "#a89a96", approved: "#67b36c", rejected: "#ff5257", good: "#67b36c", bad: "#ff5257", quiet: "#a89a96", warn: "#e6a23c" };
 export const Badge = ({ tone, children }: { tone: string; children?: ReactNode }) => <span className="adm-badge" style={{ "--tone": TONES[tone] } as React.CSSProperties}>{children ?? STATUS_LABEL[tone] ?? tone}</span>;
 
 export const Switch = ({ on, onChange, label, disabled }: { on: boolean; onChange: (on: boolean) => void; label: string; disabled?: boolean }) => <button type="button" role="switch" aria-checked={on} aria-label={label} title={label} disabled={disabled} className="adm-switch" onClick={() => onChange(!on)} />;
@@ -95,7 +95,7 @@ export const SwitchRow = ({ on, onChange, label, help, error }: { on: boolean; o
 );
 
 export const Pager = ({ page, set }: { page?: Page<unknown>; set: (page: number) => void }) => !page || page.pages < 2 ? null : (
-  <nav aria-label="Pages" className="flex items-center justify-between gap-4 border-t border-ink/10 px-5 py-3">
+  <nav aria-label="Pages" className="flex items-center justify-between gap-4 border-t border-fg/10 px-5 py-3">
     <span className="muted">{page.count} in total</span>
     <span className="flex items-center gap-3"><button type="button" className="btn btn-line" disabled={page.page <= 1} onClick={() => set(page.page - 1)}>Previous</button><span className="tabular-nums">{page.page} of {page.pages}</span><button type="button" className="btn btn-line" disabled={page.page >= page.pages} onClick={() => set(page.page + 1)}>Next</button></span>
   </nav>
@@ -118,7 +118,7 @@ export function Confirm({ ask, onClose, onYes, yes = "Delete", busy, children }:
 export const SaveBar = ({ dirty, busy, onReset, message }: { dirty: boolean; busy: boolean; onReset: () => void; message?: string }) => (
   <AnimatePresence>
     {(dirty || message) && (
-      <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }} transition={{ duration: 0.2 }} className="sticky bottom-3 z-20 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-panel bg-ink px-5 py-3 text-cream shadow-lift">
+      <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }} transition={{ duration: 0.2 }} className="sticky bottom-3 z-20 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-panel bg-deep px-5 py-3 text-fg shadow-lift">
         <span role={message ? "alert" : undefined} className="font-medium">{message || "You have unsaved changes"}</span>
         <span className="flex gap-2"><button type="button" className="btn btn-line" onClick={onReset} disabled={busy}>Undo changes</button><button type="submit" className="btn" disabled={busy}>{busy ? "Saving" : "Save"}</button></span>
       </motion.div>
@@ -133,7 +133,7 @@ export function SortList<T>({ items, keyOf, onSort, render, label }: { items: T[
   useEffect(() => { setList(items); latest.current = items; }, [items]);
   const move = (from: number, to: number) => { const next = [...list]; next.splice(to, 0, next.splice(from, 1)[0]); setList(next); latest.current = next; onSort(next); };
   return (
-    <Reorder.Group axis="y" values={list} onReorder={(next) => { setList(next); latest.current = next; }} aria-label={label} className="divide-y divide-ink/8">
+    <Reorder.Group axis="y" values={list} onReorder={(next) => { setList(next); latest.current = next; }} aria-label={label} className="divide-y divide-fg/8">
       {list.map((item, i) => <Row key={keyOf(item)} item={item} drop={() => { if (latest.current.some((x, n) => keyOf(x) !== keyOf(items[n]))) onSort(latest.current); }}
         up={i > 0 ? () => move(i, i - 1) : undefined} down={i < list.length - 1 ? () => move(i, i + 1) : undefined}>{render(item, i)}</Row>)}
     </Reorder.Group>
@@ -142,10 +142,10 @@ export function SortList<T>({ items, keyOf, onSort, render, label }: { items: T[
 function Row<T>({ item, children, up, down, drop }: { item: T; children: ReactNode; up?: () => void; down?: () => void; drop: () => void }) {
   const drag = useDragControls();
   return (
-    <Reorder.Item value={item} dragListener={false} dragControls={drag} onDragEnd={drop} className="relative flex items-center gap-2 bg-paper px-3 py-2.5 first:rounded-t-panel last:rounded-b-panel">
+    <Reorder.Item value={item} dragListener={false} dragControls={drag} onDragEnd={drop} className="relative flex items-center gap-2 bg-raised px-3 py-3 first:rounded-t-panel last:rounded-b-panel">
       <span className="flex flex-none items-center">
-        <span className="hidden cursor-grab touch-none p-2 opacity-50 hover:opacity-100 sm:block" onPointerDown={(e) => drag.start(e)} aria-hidden><GripVertical size={17} /></span>
-        <span className="grid"><button type="button" className="grid h-6 w-8 place-items-center disabled:opacity-25" disabled={!up} onClick={up} aria-label="Move up"><ArrowUp size={14} /></button><button type="button" className="grid h-6 w-8 place-items-center disabled:opacity-25" disabled={!down} onClick={down} aria-label="Move down"><ArrowDown size={14} /></button></span>
+        <span className="hidden cursor-grab touch-none p-2 opacity-50 hover:opacity-100 sm:block" onPointerDown={(e) => drag.start(e)} aria-hidden><GripVertical size={16} /></span>
+        <span className="grid"><button type="button" className="grid h-6 w-8 place-items-center disabled:opacity-25" disabled={!up} onClick={up} aria-label="Move up"><ArrowUp size={16} /></button><button type="button" className="grid h-6 w-8 place-items-center disabled:opacity-25" disabled={!down} onClick={down} aria-label="Move down"><ArrowDown size={16} /></button></span>
       </span>
       <div className="min-w-0 flex-1">{children}</div>
     </Reorder.Item>

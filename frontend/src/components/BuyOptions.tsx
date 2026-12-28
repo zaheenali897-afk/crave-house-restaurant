@@ -9,7 +9,7 @@ export function SizePicker({ product, buy }: { product: Product; buy: Buy }) {
   if (!product.variations.length) return null;
   return (
     <fieldset>
-      <legend className="field-label mb-2.5">{product.variation_label || "Size"}</legend>
+      <legend className="field-label mb-3">{product.variation_label || "Size"}</legend>
       <div className={css.sizes}>
         {product.variations.map((size) => (
           <label key={size.id} className={css.size} data-on={buy.variationId === size.id} data-off={!size.is_available}>
@@ -17,7 +17,7 @@ export function SizePicker({ product, buy }: { product: Product; buy: Buy }) {
               checked={buy.variationId === size.id} onChange={() => buy.setVariationId(size.id)} />
             <span className="font-bold">{size.name}</span>
             {size.detail && <span className="text-[0.875rem] leading-snug opacity-75">{size.detail}</span>}
-            <span className="mt-auto pt-1.5">{size.is_available ? <Price now={size.current_price} was={size.sale_price ? size.price : null} /> : "Sold out"}</span>
+            <span className="mt-auto pt-2">{size.is_available ? <Price now={size.current_price} was={size.sale_price ? size.price : null} /> : "Sold out"}</span>
           </label>
         ))}
       </div>
@@ -59,7 +59,7 @@ export function BuyBar({ product, buy }: { product: Product; buy: Buy }) {
   return (
     <div className="grid gap-3">
       {buy.error && <p className="notice notice-bad" role="alert">{buy.error}</p>}
-      <div className="flex gap-2.5 sm:gap-3">
+      <div className="flex gap-3 sm:gap-3">
         <Quantity value={buy.quantity} onChange={buy.setQuantity} label={`How many ${product.name}`} disabled={!product.orderable} />
         <button type="button" className="btn flex-1 !min-h-[3.4rem] !px-3 whitespace-nowrap" onClick={buy.add} disabled={!product.orderable || buy.adding}>
           {product.orderable ? <><span>{buy.adding ? "Adding" : "Add to basket"}</span><span className="figure">{money(buy.total)}</span></> : "Not available today"}

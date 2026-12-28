@@ -4,7 +4,7 @@ import { useSite } from "@/lib/queries";
 export function Maintenance() {
   const { site, restaurant } = useSite();
   return (
-    <main className="wrap flex min-h-dvh flex-col justify-between bg-tomato py-10 text-cream">
+    <main className="wrap flex min-h-dvh flex-col justify-between bg-red py-10 text-fg">
       <Symbol className="h-12 w-auto self-start" />
       <div>
         <h1 className="display display-xl">{site.site_name}</h1>

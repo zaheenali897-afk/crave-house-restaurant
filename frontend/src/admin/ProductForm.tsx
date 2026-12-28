@@ -75,7 +75,7 @@ function Editor({ start }: { start: Data }) {
             {!v.variations.length ? <><Input label={`Price (${sum})`} required {...money} {...form.bind("price")} /><Input label={`Sale price (${sum})`} optional {...money} {...form.bind("sale_price")} /></> : (
               <div className="sm:col-span-2">
                 <Input label="What the choice is called" maxLength={30} wrap="mb-4 max-w-60" {...form.bind("variation_label")} />
-                <div className="rounded-panel border border-ink/12"><SortList label="Sizes" items={v.variations} keyOf={(s) => s.key} onSort={(list) => form.set("variations", list)} render={(s) => { const n = v.variations.findIndex((x) => x.key === s.key); const wrong = (f: string) => form.errors[`variations.${n}.${f}`]; return (
+                <div className="rounded-panel border border-fg/12"><SortList label="Sizes" items={v.variations} keyOf={(s) => s.key} onSort={(list) => form.set("variations", list)} render={(s) => { const n = v.variations.findIndex((x) => x.key === s.key); const wrong = (f: string) => form.errors[`variations.${n}.${f}`]; return (
                   <div className="grid gap-3 py-1 sm:grid-cols-2 lg:grid-cols-4">
                     <Input label="Name" required value={s.name} error={wrong("name")} onChange={(e) => size(s.key, { name: e.target.value })} />
                     <Input label="Detail" value={s.detail} error={wrong("detail")} placeholder="Two patties" onChange={(e) => size(s.key, { detail: e.target.value })} />
@@ -85,7 +85,7 @@ function Editor({ start }: { start: Data }) {
                       <label className="flex items-center gap-2"><input type="radio" name="default-size" className="check" checked={s.is_default} onChange={() => size(s.key, { is_default: true })} />Chosen first</label>
                       <label className="flex items-center gap-2"><input type="checkbox" className="check" checked={s.is_available} onChange={(e) => size(s.key, { is_available: e.target.checked })} />Available</label>
                       <ImageField label="Own picture" value={s.image} onChange={(image) => size(s.key, { image })} />
-                      <button type="button" className="btn btn-line ml-auto" onClick={() => form.set("variations", v.variations.filter((x) => x.key !== s.key))}><Trash2 size={15} />Remove</button>
+                      <button type="button" className="btn btn-line ml-auto" onClick={() => form.set("variations", v.variations.filter((x) => x.key !== s.key))}><Trash2 size={16} />Remove</button>
                     </div>
                   </div>
                 ); }} /></div>

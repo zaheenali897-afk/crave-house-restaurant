@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useLayoutEffect } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router";
+import room from "@/assets/room.webp";
 import { Loading } from "@/components/States";
 import { jumpToTop, ScrollTrigger, useSmoothScroll } from "@/lib/motion";
 import { closeOverlays } from "./basket-state";
@@ -23,6 +24,8 @@ export function ShopLayout() {
   return (
     <>
       <a href="#main" className="btn fixed top-2 left-2 z-[60] -translate-y-20 focus:translate-y-0">Skip to content</a>
+      {/* Behind every page: folds of black glass in red light. The glass panels blur this. */}
+      <img src={room} alt="" aria-hidden className="pointer-events-none fixed inset-0 -z-10 h-full w-full max-w-none object-cover opacity-45" />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none"><Suspense fallback={<Loading />}><Outlet /></Suspense></main>
       <Footer />

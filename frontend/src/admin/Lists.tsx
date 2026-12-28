@@ -36,7 +36,7 @@ function Crud<T extends { id: number }>({ title, note, one, path, blank, name, r
   );
   const list = (rows: T[]) => !rows.length ? <Nothing>{empty}</Nothing> : sortable
     ? <SortList label={title} items={rows} keyOf={(r) => r.id} render={line} onSort={(next) => act(() => post(`admin/${path}/reorder/`, { ids: next.map((r) => r.id) }), "Order saved")} />
-    : <ul className="divide-y divide-ink/8">{rows.map((r) => <li key={r.id} className="px-5 py-2.5">{line(r)}</li>)}</ul>;
+    : <ul className="divide-y divide-fg/8">{rows.map((r) => <li key={r.id} className="px-5 py-3">{line(r)}</li>)}</ul>;
   return (
     <>
       <Head title={title} note={note}><button type="button" className="btn" onClick={() => setEditing(blank as unknown as Partial<T>)}>Add {one}</button></Head>
@@ -82,7 +82,7 @@ const Span = ({ from, to }: { from: string | null; to: string | null }) => { con
 type CouponRow = { id: number; code: string; description: string; kind: "percent" | "fixed"; value: string; minimum_order: string; starts_at: string | null; expires_at: string | null; usage_limit: number | null; used_count: number; is_active: boolean; products: number[]; categories: number[]; problem: string };
 const coupons = { queryKey: ["admin", "coupons"], queryFn: () => api<CouponRow[]>("admin/coupons/") };
 function Picks({ label, options, value, onChange }: { label: string; options: { id: number; name: string }[]; value: number[]; onChange: (ids: number[]) => void }) {
-  return <fieldset className="min-w-0"><legend className="field-label mb-1.5">{label}</legend><div className="max-h-44 overflow-y-auto rounded-control border border-ink/20 px-3 py-1.5">{options.map((o) => <label key={o.id} className="flex items-center gap-2.5 py-1"><input type="checkbox" className="check" checked={value.includes(o.id)} onChange={(e) => onChange(e.target.checked ? [...value, o.id] : value.filter((x) => x !== o.id))} />{o.name}</label>)}</div></fieldset>;
+  return <fieldset className="min-w-0"><legend className="field-label mb-2">{label}</legend><div className="max-h-44 overflow-y-auto rounded-control border border-fg/20 px-3 py-2">{options.map((o) => <label key={o.id} className="flex items-center gap-3 py-1"><input type="checkbox" className="check" checked={value.includes(o.id)} onChange={(e) => onChange(e.target.checked ? [...value, o.id] : value.filter((x) => x !== o.id))} />{o.name}</label>)}</div></fieldset>;
 }
 export function Coupons() {
   const money = useMoney();

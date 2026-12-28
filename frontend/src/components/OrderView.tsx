@@ -16,8 +16,8 @@ export function OrderView({ order }: { order: Order }) {
         <dl className="grid grid-cols-2 gap-6">
           <div><dt className="muted">Order</dt><dd className="figure text-2xl">{order.number}</dd></div>
           {!["completed", "cancelled"].includes(order.status) && <div><dt className="muted">{order.fulfilment === "delivery" ? "Delivery time" : "Ready in"}</dt><dd className="figure text-2xl">about {order.estimated_minutes} min</dd></div>}
-          <div><dt className="muted">Payment</dt><dd className="font-semibold">{paid}</dd></div>
-          <div><dt className="muted">{order.fulfilment === "delivery" ? "Deliver to" : "Collect"}</dt><dd className="font-semibold">{order.fulfilment === "delivery" ? `${order.address}, ${order.city}` : "At the restaurant"}</dd></div>
+          <div><dt className="muted">Payment</dt><dd className="font-medium">{paid}</dd></div>
+          <div><dt className="muted">{order.fulfilment === "delivery" ? "Deliver to" : "Collect"}</dt><dd className="font-medium">{order.fulfilment === "delivery" ? `${order.address}, ${order.city}` : "At the restaurant"}</dd></div>
         </dl>
         {order.status === "cancelled" ? <p className="notice notice-bad mt-8">Cancelled {when("cancelled") && showDateTime(when("cancelled")!)}</p> : (
           <ol className="mt-10" aria-label="Progress">
@@ -25,8 +25,8 @@ export function OrderView({ order }: { order: Order }) {
               const done = i <= at;
               return (
                 <li key={step} aria-current={i === at ? "step" : undefined} className="relative flex gap-4 pb-6 last:pb-0">
-                  {i < steps.length - 1 && <span aria-hidden className={`absolute top-6 left-[0.6875rem] h-full w-0.5 ${i < at ? "bg-tomato" : "bg-ink/15"}`} />}
-                  <span aria-hidden className={`relative grid h-6 w-6 flex-none place-items-center rounded-full ${done ? "bg-tomato text-paper" : "bg-cream-2"}`}>{done && <Check size={14} strokeWidth={3} />}</span>
+                  {i < steps.length - 1 && <span aria-hidden className={`absolute top-6 left-[0.6875rem] h-full w-0.5 ${i < at ? "bg-red" : "bg-fg/15"}`} />}
+                  <span aria-hidden className={`relative grid h-6 w-6 flex-none place-items-center rounded-full ${done ? "bg-red text-fg" : "bg-raised"}`}>{done && <Check size={16} strokeWidth={3} />}</span>
                   <span className={`leading-6 ${i === at ? "font-bold" : done ? "" : "muted"}`}>{step === "pending" ? "Order received" : STATUS_LABEL[step]}{when(step) && done && <span className="muted ml-2 text-sm font-normal">{showDateTime(when(step)!)}</span>}</span>
                 </li>
               );
@@ -34,7 +34,7 @@ export function OrderView({ order }: { order: Order }) {
           </ol>
         )}
       </div>
-      <div className="grid h-fit gap-6 bg-paper p-6 sm:p-8">
+      <div className="grid h-fit gap-6 glass p-6 sm:p-8">
         <ul className="grid gap-4">
           {order.items.map((item, i) => (
             <li key={i} className="grid grid-cols-[3.75rem_1fr_auto] gap-4 leading-snug">

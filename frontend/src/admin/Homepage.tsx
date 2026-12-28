@@ -9,9 +9,9 @@ import { api, patch, post, remove } from "@/lib/api";
 import type { Picture } from "@/lib/types";
 import { ImageField } from "./media";
 import { adminCategories } from "./Products";
-import { clearUnsaved, Confirm, Head, Panel, Problem, SaveBar, SortList, Switch, useAct, useUnsaved, Wait } from "./ui";
+import { clearUnsaved, Confirm, Head, Panel, Problem, SaveBar, SortList, Switch, SwitchRow, useAct, useUnsaved, Wait } from "./ui";
 
-type Field = { name: string; type: "text" | "textarea" | "link" | "image" | "number" | "list" | "category"; label: string; help?: string; max?: number; min?: number; default?: number; required?: boolean; item_label?: string; fields?: Field[] };
+type Field = { name: string; type: "text" | "textarea" | "link" | "image" | "number" | "list" | "category" | "switch"; label: string; help?: string; max?: number; min?: number; default?: number | boolean; required?: boolean; item_label?: string; fields?: Field[] };
 type Kind = { kind: string; label: string; description: string; can_add: boolean; repeatable?: boolean; fields: Field[] };
 type Section = { id: number; kind: string; label: string; content: Record<string, any>; is_visible: boolean };
 type Types = { types: Kind[]; pictures: Record<string, Picture> };
@@ -38,7 +38,7 @@ export default function Homepage() {
       <div className="adm-panel"><SortList label="Homepage sections" items={data} keyOf={(s) => s.id} onSort={(list) => act(() => post("admin/sections/reorder/", { ids: list.map((s) => s.id) }), "Order saved")} render={(s) => (
         <div className="flex items-center gap-3"><Link to={`/admin/homepage/${s.id}`} className="min-w-0 flex-1 py-1"><strong className="adm-main-link">{s.label}</strong><span className="muted block truncate text-sm">{s.content.title || s.content.headline || info.types.find((t) => t.kind === s.kind)?.description}</span></Link><Switch on={s.is_visible} label={`Show ${s.label}`} disabled={busy} onChange={(on) => act(() => patch(`admin/sections/${s.id}/`, { is_visible: on }), on ? `${s.label} is live` : `${s.label} is hidden`)} /><button type="button" className="icon-btn" aria-label={`Delete ${s.label}`} onClick={() => setDrop(s)}><Trash2 size={16} /></button></div>
       )} /></div>
-      <Dialog open={adding} onClose={() => setAdding(false)} title="Add a section"><ul className="divide-y divide-ink/8 px-6 py-2">{info.types.filter((t) => t.can_add).map((t) => <li key={t.kind}><button type="button" className="w-full py-3.5 text-left hover:text-tomato-deep" disabled={busy} onClick={() => add(t)}><strong className="font-semibold">{t.label}</strong><span className="muted block text-[0.9063rem]">{t.description}</span></button></li>)}{!info.types.some((t) => t.can_add) && <li className="py-6">Every section is already on the page.</li>}</ul></Dialog>
+      <Dialog open={adding} onClose={() => setAdding(false)} title="Add a section"><ul className="divide-y divide-fg/8 px-6 py-2">{info.types.filter((t) => t.can_add).map((t) => <li key={t.kind}><button type="button" className="w-full py-4 text-left hover:text-red-lit" disabled={busy} onClick={() => add(t)}><strong className="font-medium">{t.label}</strong><span className="muted block text-[0.9063rem]">{t.description}</span></button></li>)}{!info.types.some((t) => t.can_add) && <li className="py-6">Every section is already on the page.</li>}</ul></Dialog>
       <Confirm ask={drop ? `Delete ${drop.label}?` : null} busy={busy} onClose={() => setDrop(null)} onYes={async () => { if (await act(() => remove(`admin/sections/${drop!.id}/`), "Section deleted")) setDrop(null); }}>Its texts are lost. To take it off the page for a while, switch it off instead.</Confirm>
     </>
   );
@@ -85,6 +85,7 @@ function OneField({ field: f, value, error, onChange }: { field: Field; value: a
   const common = { label: f.label, help: f.help, error, required: f.required };
   if (f.type === "image") return <ImageField label={f.label} help={f.help} error={error} value={value} onChange={onChange} />;
   if (f.type === "textarea") return <Area {...common} wrap="sm:col-span-2" maxLength={f.max} rows={f.max! > 600 ? 9 : 3} value={value} onChange={(e) => onChange(e.target.value)} />;
+  if (f.type === "switch") return <SwitchRow label={f.label} help={f.help} error={error} on={(value ?? f.default) as boolean} onChange={onChange} />;
   if (f.type === "category") return <Select {...common} value={value} onChange={(e) => onChange(e.target.value)}><option value="">Choose</option>{categories.map((c) => <option key={c.id} value={c.slug}>{c.name}</option>)}</Select>;
   return <Input {...common} type={f.type === "number" ? "number" : "text"} min={f.min} max={f.type === "number" ? f.max : undefined} maxLength={f.type === "number" ? undefined : f.max} value={value} onChange={(e) => onChange(f.type === "number" && e.target.value !== "" ? Number(e.target.value) : e.target.value)} />;
 }
@@ -92,8 +93,8 @@ function ListField({ field: f, value, errors, onChange }: { field: Field; value:
   const blank = () => ({ key: ++made, ...Object.fromEntries(f.fields!.map((x) => [x.name, x.type === "image" ? null : x.type === "number" ? x.default : ""])) });
   return (
     <Panel title={f.label} note={f.help}>
-      <div className="mt-2 border-y border-ink/8">{value.length ? <SortList label={f.label} items={value} keyOf={(r) => r.key} onSort={onChange} render={(row) => { const n = value.findIndex((r) => r.key === row.key); return (
-        <div className="grid gap-4 py-3 pr-2 sm:grid-cols-2">{f.fields!.map((x) => <OneField key={x.name} field={x} value={row[x.name]} error={errors[`content.${f.name}.${n}.${x.name}`]} onChange={(v) => onChange(value.map((r) => (r.key === row.key ? { ...r, [x.name]: v } : r)))} />)}<div className="sm:col-span-2"><button type="button" className="btn btn-line" onClick={() => onChange(value.filter((r) => r.key !== row.key))}><Trash2 size={15} />Remove</button></div></div>
+      <div className="mt-2 border-y border-fg/8">{value.length ? <SortList label={f.label} items={value} keyOf={(r) => r.key} onSort={onChange} render={(row) => { const n = value.findIndex((r) => r.key === row.key); return (
+        <div className="grid gap-4 py-3 pr-2 sm:grid-cols-2">{f.fields!.map((x) => <OneField key={x.name} field={x} value={row[x.name]} error={errors[`content.${f.name}.${n}.${x.name}`]} onChange={(v) => onChange(value.map((r) => (r.key === row.key ? { ...r, [x.name]: v } : r)))} />)}<div className="sm:col-span-2"><button type="button" className="btn btn-line" onClick={() => onChange(value.filter((r) => r.key !== row.key))}><Trash2 size={16} />Remove</button></div></div>
       ); }} /> : <p className="muted px-5 py-6">Empty.</p>}</div>
       <div className="p-5"><button type="button" className="btn btn-line" disabled={value.length >= f.max!} onClick={() => onChange([...value, blank()])}>Add {f.item_label!.toLowerCase()}</button></div>
     </Panel>

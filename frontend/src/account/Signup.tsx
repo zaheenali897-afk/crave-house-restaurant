@@ -28,7 +28,7 @@ export default function Signup() {
         <Input label="Password" type="password" autoComplete="new-password" required minLength={8} help="At least 8 characters, and not a common one." {...form.bind("password")} />
         <button className="btn" disabled={form.busy}>Create account</button>
       </form>
-      <p>Already have an account? <Link to="/login" className="link font-semibold">Sign in</Link></p>
+      <p>Already have an account? <Link to="/login" className="link font-medium">Sign in</Link></p>
     </AuthShell>
   );
 }

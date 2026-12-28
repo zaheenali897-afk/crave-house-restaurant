@@ -69,12 +69,12 @@ export default function Menu() {
   return (
     <>
       {top?.banner && (
-        <section className="relative mt-[var(--head)] overflow-hidden bg-ink text-cream">
+        <section className="relative mt-[var(--head)] overflow-hidden bg-deep text-fg">
           {top.banner.image && <Picture image={top.banner.image} alt="" sizes="100vw" priority className="absolute inset-0 h-full w-full object-cover opacity-55" />}
           <div className="wrap relative grid min-h-52 content-end gap-3 py-8">
             <p className="display display-md">{top.banner.title}</p>
             {top.banner.text && <p className="measure text-lg">{top.banner.text}</p>}
-            {top.banner.link && top.banner.button_label && <Go to={top.banner.link} className="btn btn-cream btn-sm justify-self-start">{top.banner.button_label}</Go>}
+            {top.banner.link && top.banner.button_label && <Go to={top.banner.link} className="btn btn-light btn-sm justify-self-start">{top.banner.button_label}</Go>}
           </div>
         </section>
       )}
@@ -90,7 +90,7 @@ export default function Menu() {
         </label>
       </div>
 
-      <div ref={bar} className={css.bar}>
+      <div ref={bar} className={`${css.bar} glass-dark`}>
         <div className={css.tabs} role="group" aria-label="Categories">
           {[{ slug: "", name: "Everything" }, ...categories].map((c) => (
             <button key={c.slug} type="button" className={css.tab} aria-pressed={category === c.slug} onClick={() => pickCategory(c.slug)}>
@@ -99,13 +99,13 @@ export default function Menu() {
           ))}
         </div>
         <button type="button" className={css.filter} aria-expanded={open} aria-controls="filters" onClick={() => setOpen(!open)}>
-          {open ? <X size={18} /> : <SlidersHorizontal size={18} />}<span>Filter{chosen.length > 0 && ` (${chosen.length})`}</span>
+          {open ? <X size={20} /> : <SlidersHorizontal size={20} />}<span>Filter{chosen.length > 0 && ` (${chosen.length})`}</span>
         </button>
       </div>
       {open && (
-        <div id="filters" className="wrap flex flex-wrap items-center gap-x-6 gap-y-4 border-b rule bg-paper py-5">
+        <div id="filters" className="wrap flex flex-wrap items-center gap-x-6 gap-y-4 border-b rule glass-dark py-5">
           {FILTERS.map(([key, label]) => (
-            <label key={key} className="flex min-h-11 items-center gap-2.5 font-medium"><input type="checkbox" className="check" checked={params.get(key) === "1"} onChange={(e) => set(key, e.target.checked ? "1" : "")} />{label}</label>
+            <label key={key} className="flex min-h-11 items-center gap-3 font-medium"><input type="checkbox" className="check" checked={params.get(key) === "1"} onChange={(e) => set(key, e.target.checked ? "1" : "")} />{label}</label>
           ))}
           <label className="flex items-center gap-3 font-medium sm:ml-auto">Sort
             <select className="input !w-auto" value={params.get("sort") ?? ""} onChange={(e) => set("sort", e.target.value)}>{SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>

@@ -26,10 +26,10 @@ export default function Account() {
     <div className="wrap min-h-screen pt-[calc(var(--head)+3rem)] pb-[var(--section)]">
       <div className="flex flex-wrap items-end justify-between gap-5">
         <h1 className="display display-xl">Hello, {user.name.split(" ")[0]}</h1>
-        <div className="flex gap-2">{user.role !== "customer" && <Link to="/admin" className="btn btn-ink btn-sm">Dashboard</Link>}<button type="button" className="btn btn-line btn-sm" onClick={leave}>Sign out</button></div>
+        <div className="flex gap-2">{user.role !== "customer" && <Link to="/admin" className="btn btn-dark btn-sm">Dashboard</Link>}<button type="button" className="btn btn-line btn-sm" onClick={leave}>Sign out</button></div>
       </div>
       <nav aria-label="Account" className="mt-10 flex gap-7 overflow-x-auto border-b rule [scrollbar-width:none]">
-        {TABS.map(([path, label]) => <NavLink key={path} to={`/account${path && `/${path}`}`} end className={({ isActive }) => `-mb-px flex-none border-b-4 py-3.5 font-bold ${isActive ? "border-tomato" : "border-transparent opacity-65 hover:opacity-100"}`}>{label}</NavLink>)}
+        {TABS.map(([path, label]) => <NavLink key={path} to={`/account${path && `/${path}`}`} end className={({ isActive }) => `-mb-px flex-none border-b-4 py-4 font-bold ${isActive ? "border-red" : "border-transparent opacity-65 hover:opacity-100"}`}>{label}</NavLink>)}
       </nav>
       <div className="pt-10">
         <Routes><Route index element={<Orders />} /><Route path="addresses" element={<Addresses />} /><Route path="reviews" element={<MyReviews />} /><Route path="details" element={<Details />} /><Route path="*" element={<NotFound />} /></Routes>
@@ -46,11 +46,11 @@ function Orders() {
   if (!data.count) return <Empty title="No orders yet."><Link to="/menu" className="btn">Open the menu</Link></Empty>;
   return (
     <>
-      <ul className="divide-y divide-ink/14 border-b rule">
+      <ul className="divide-y divide-fg/14 border-b rule">
         {data.results.map((o) => (
-          <li key={o.number}><Link to={`/order/${o.token}`} className="grid gap-x-6 gap-y-1 py-5 hover:bg-cream-2/60 sm:grid-cols-[9rem_1fr_9rem_8rem] sm:items-center">
+          <li key={o.number}><Link to={`/order/${o.token}`} className="grid gap-x-6 gap-y-1 py-5 hover:bg-raised/60 sm:grid-cols-[9rem_1fr_9rem_8rem] sm:items-center">
             <span className="figure text-lg">{o.number}</span><span className="truncate">{o.summary}<span className="muted block text-[0.9375rem]">{showDate(o.created_at)}</span></span>
-            <span className="font-semibold">{STATUS_LABEL[o.status]}</span><span className="figure text-lg sm:text-right">{money(o.total, o)}</span>
+            <span className="font-medium">{STATUS_LABEL[o.status]}</span><span className="figure text-lg sm:text-right">{money(o.total, o)}</span>
           </Link></li>
         ))}
       </ul>
@@ -74,9 +74,9 @@ function Addresses() {
       {!data.length ? <Empty title="No saved addresses." /> : (
         <ul className="mb-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {data.map((a) => (
-            <li key={a.id} className="grid content-between gap-5 bg-paper p-6">
+            <li key={a.id} className="grid content-between gap-5 glass p-6">
               <div><p className="text-lg font-bold">{a.label}{a.is_default && <span className="muted font-normal">, used first</span>}</p><p className="mt-1">{a.line}<br />{a.city}</p>{a.instructions && <p className="muted mt-1">{a.instructions}</p>}</div>
-              <div className="flex gap-5"><button type="button" className="link py-2 font-semibold" onClick={() => setEditing(a)}>Edit</button><button type="button" className="link py-2" disabled={drop.isPending} onClick={() => drop.mutate(a.id)}>Remove</button></div>
+              <div className="flex gap-5"><button type="button" className="link py-2 font-medium" onClick={() => setEditing(a)}>Edit</button><button type="button" className="link py-2" disabled={drop.isPending} onClick={() => drop.mutate(a.id)}>Remove</button></div>
             </li>
           ))}
         </ul>
@@ -147,14 +147,14 @@ function Details() {
         <Input label="Name" autoComplete="name" required maxLength={120} {...profile.bind("name")} />
         <Input label="Phone" type="tel" autoComplete="tel" optional {...profile.bind("phone")} />
         <Check label="Email me about new dishes and offers" checked={profile.values.marketing_opt_in} onChange={(e) => profile.set("marketing_opt_in", e.target.checked)} />
-        <div className="flex items-center gap-4"><button className="btn" disabled={profile.busy}>Save details</button>{profile.saved && <span role="status" className="font-semibold text-herb">Saved</span>}</div>
+        <div className="flex items-center gap-4"><button className="btn" disabled={profile.busy}>Save details</button>{profile.saved && <span role="status" className="font-medium text-good">Saved</span>}</div>
       </form>
       <form onSubmit={password.submit} className="grid content-start gap-5">
         <h2 className="display display-sm">Change password</h2>
         {password.message && <p role="alert" className="notice notice-bad">{password.message}</p>}
         <Input label="Current password" type="password" autoComplete="current-password" required {...password.bind("current_password")} />
         <Input label="New password" type="password" autoComplete="new-password" required minLength={8} {...password.bind("password")} />
-        <div className="flex items-center gap-4"><button className="btn" disabled={password.busy}>Change password</button>{password.saved && <span role="status" className="font-semibold text-herb">Password changed</span>}</div>
+        <div className="flex items-center gap-4"><button className="btn" disabled={password.busy}>Change password</button>{password.saved && <span role="status" className="font-medium text-good">Password changed</span>}</div>
       </form>
     </div>
   );

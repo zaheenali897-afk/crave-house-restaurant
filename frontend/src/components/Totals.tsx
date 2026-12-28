@@ -32,7 +32,7 @@ export function FreeDelivery({ cart }: { cart: Cart }) {
   return (
     <div>
       <p className="text-[0.9375rem] font-medium">{gap > 0 ? <>{money(gap)} more for free delivery</> : "Delivery is free on this order"}</p>
-      <div className="mt-2 h-1.5 overflow-hidden bg-ink/12"><div className="h-full origin-left bg-tomato transition-transform duration-500" style={{ transform: `scaleX(${Math.min(1, 1 - gap / goal)})` }} /></div>
+      <div className="mt-2 h-1.5 overflow-hidden bg-fg/12"><div className="h-full origin-left bg-red transition-transform duration-500" style={{ transform: `scaleX(${Math.min(1, 1 - gap / goal)})` }} /></div>
     </div>
   );
 }

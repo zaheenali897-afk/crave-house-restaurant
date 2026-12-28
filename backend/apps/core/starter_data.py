@@ -130,10 +130,11 @@ def layer(name, note, image, shift, anchor):
 HOMEPAGE = [
     ("hero", {
         "headline": "Give in to it.",
-        "description": "Smashed beef, loud chicken and fries worth fighting over. Made when you order, not before.",
+        "description": "Smashed beef burgers, crispy chicken and loaded fries, made when you order.",
         "primary_label": "Order now", "primary_link": "/menu", "secondary_label": "See the House Stack", "secondary_link": "/menu/house-stack",
         "burger": ("layer-whole", "The House Stack: two beef patties, cheddar, tomato, lettuce and house sauce in a sesame bun"),
-        "scene_title": "Nine layers. One bite.", "scene_text": "The House Stack is built in this order for a reason: sauce up top, pickles down low, cheese on everything hot.",
+        "scene_title": "What goes in a House Stack", "scene_text": "Nine layers, in this order for a reason: sauce up top, pickles down low, cheese on everything hot.",
+        "film": True,
         "scene_link_label": "Get the House Stack", "scene_link": "/menu/house-stack",
         "layers": [
             layer("Sesame crown", "Toasted cut side down", "crown", -30, 30),
@@ -147,14 +148,14 @@ HOMEPAGE = [
             layer("Toasted heel", "Holds it all together", "heel", 32, 76),
         ],
     }),
-    ("featured", {"title": "Start here", "text": "If it is your first time, or your fortieth, these are the ones to beat.", "limit": 4}),
+    ("featured", {"title": "Start here", "text": "New here? Try one of these four first.", "limit": 4}),
     ("categories", {"title": "What are you craving?"}),
     ("bestsellers", {"title": "The regulars", "text": "What we think you will come back for.", "limit": 8}),
-    ("combos", {"title": "Hungry? Go big.", "text": "Burger, fries and something cold, at a kinder price than one by one.", "category": "combos", "limit": 3}),
+    ("combos", {"title": "Make it a meal", "text": "A burger, fries and a cold drink, for less than buying them one by one.", "category": "combos", "limit": 3}),
     ("story", {
         "title": "The house",
-        "text": "Fast food was never the problem. Careless food was. So we kept the speed, the noise and the greasy fingers, and started caring about everything else.\n\nThe grill is hot, the kitchen is open and the menu is short on purpose. We would rather make thirty things properly than a hundred things quickly.\n\nCome hungry. Leave with sauce on your sleeve.",
-        "image": ("kitchen-flames", "A cook working a flaming pan in a steel kitchen"), "detail_image": ("kitchen-hands", "Hands chopping greens on a white board"), "caption": "Prepared by hand, all day",
+        "text": "The menu is short on purpose. We would rather make a few things properly than a hundred things quickly.\n\nBurgers, chicken and fries are cooked after you order.\n\nEat in, pick it up, or have it brought to your door.",
+        "image": ("kitchen-flames", "A cook working a flaming pan in a steel kitchen"), "detail_image": ("kitchen-hands", "Hands chopping greens on a white board"), "caption": "Chopping the greens",
     }),
     ("ingredients", {
         "title": "Good stuff in", "text": "A burger has nowhere to hide a bad tomato.",
@@ -164,12 +165,12 @@ HOMEPAGE = [
             {"name": "Tomatoes", "note": "Ripe, red, and cut when your order comes in.", "image": ("tomato", "Three ripe tomatoes on the vine")},
             {"name": "Lettuce", "note": "Kept cold until the last second. That is where the crunch lives.", "image": ("lettuce", "A whole head of green lettuce")},
             {"name": "Onions", "note": "Raw and sharp in the burger, or sliced thick and fried in rings.", "image": ("onions", "A pile of red onions")},
-            {"name": "Potatoes", "note": "Cut thick, fried slow, then fried again.", "image": ("potatoes", "A pile of potatoes")},
+            {"name": "Potatoes", "note": "Cut thick and fried until the edges crisp.", "image": ("potatoes", "A pile of potatoes")},
         ],
     }),
     ("banners", {}),
     ("experience", {
-        "title": "Pull up a chair", "text": "Bring the group chat. We have the tables.",
+        "title": "Pull up a chair", "text": "Tables for two, and tables for the whole group.",
         "items": [
             {"image": ("table", "Friends sharing burgers and fries, seen from above"), "caption": "Order for the table"},
             {"image": ("room-night", "A dark dining room lit by hanging lamps"), "caption": "Late, when it is best"},
@@ -181,7 +182,7 @@ HOMEPAGE = [
     ("reviews", {"title": "From our guests"}),
     ("delivery", {"title": "Hot at your door", "steps": [
         {"title": "Pick your craving", "text": "Choose sizes, extras and heat. The price updates as you go."},
-        {"title": "We cook it then", "text": "The kitchen starts when your order comes in, not before."},
+        {"title": "We cook it then", "text": "The kitchen starts when your order comes in."},
         {"title": "Follow it home", "text": "Your order page shows every step, from the grill to your street."},
     ]}),
     ("visit", {"title": "Eat with us", "text": "Straight from the grill to the table is still the best way.", "image": ("room-dark", "Dining tables in a dark wood restaurant")}),
@@ -193,7 +194,7 @@ LINKS = {
     "footer": [("Menu", "/menu"), ("Burgers", "/menu?category=burgers"), ("Chicken", "/menu?category=chicken"), ("Your account", "/account"), ("Visit", "/#visit")],
 }
 SITE = {
-    "tagline": "Burgers, crispy chicken and loaded fries", "footer_text": "Come hungry.",
+    "tagline": "Burgers, crispy chicken and loaded fries", "footer_text": "Order for delivery or pickup.",
     "seo_title": "Crave House | Burgers, crispy chicken and loaded fries",
     "seo_description": "Smashed beef burgers, crispy chicken, loaded fries and thick shakes, made when you order. Delivery and pickup from Crave House.",
     "menu_seo_title": "Menu | Crave House", "menu_seo_description": "Burgers, crispy chicken, fries, combos, shakes and desserts. See prices and order online.",
@@ -203,5 +204,5 @@ COUPON = {"code": "CRAVE10", "description": "Sample offer", "kind": "percent", "
 PROMOTION = {"title": "10% off your next feast", "text": "Use the code at checkout on any order from Rs 1,500.", "button_label": "Order now", "link": "/menu"}
 BANNERS = [
     {"placement": "announcement", "title": "Free delivery from Rs 3,000", "button_label": "Order now", "link": "/menu"},
-    {"placement": "home", "title": "Two hands. No plans.", "text": "The Original: one patty, plenty of everything else.", "button_label": "Meet The Original", "link": "/menu/the-original", "image": "banner-burger"},
+    {"placement": "home", "title": "The Original", "text": "One patty, and plenty of everything else.", "button_label": "See The Original", "link": "/menu/the-original", "image": "banner-burger"},
 ]

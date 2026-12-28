@@ -28,9 +28,9 @@ export default function Reviews() {
       {error && !data ? <Problem error={error} retry={refetch} /> : !data ? <Wait /> : (
         <div className="adm-panel">
           {!data.count && <Nothing>No reviews here.</Nothing>}
-          <ul className="divide-y divide-ink/8">{data.results.map((r) => (
+          <ul className="divide-y divide-fg/8">{data.results.map((r) => (
             <li key={r.id} className="grid gap-4 px-5 py-5 lg:grid-cols-[1fr_auto]">
-              <div><div className="flex flex-wrap items-center gap-x-4 gap-y-1"><Stars value={r.rating} size={16} /><Badge tone={r.status}>{{ pending: "Waiting", approved: "Approved", rejected: "Rejected" }[r.status]}</Badge></div><p className="mt-2 max-w-3xl">{r.body}</p><p className="muted mt-1.5 text-sm">{r.name}{r.product_name && `, on ${r.product_name}`}, {showDate(r.created_at)}. {r.is_verified ? "Verified order" : r.from_customer ? "Customer" : "Added by your team"}</p></div>
+              <div><div className="flex flex-wrap items-center gap-x-4 gap-y-1"><Stars value={r.rating} size={16} /><Badge tone={r.status}>{{ pending: "Waiting", approved: "Approved", rejected: "Rejected" }[r.status]}</Badge></div><p className="mt-2 max-w-3xl">{r.body}</p><p className="muted mt-2 text-sm">{r.name}{r.product_name && `, on ${r.product_name}`}, {showDate(r.created_at)}. {r.is_verified ? "Verified order" : r.from_customer ? "Customer" : "Added by your team"}</p></div>
               <div className="flex flex-wrap items-center gap-2 lg:justify-end">
                 {r.status === "approved" && <label className="mr-2 flex items-center gap-2">On the homepage<Switch on={r.is_featured} label="Show on the homepage" disabled={busy} onChange={(on) => change(r, { is_featured: on }, on ? "Shown on the homepage" : "Taken off the homepage")} /></label>}
                 {r.status !== "approved" && <button type="button" className="btn" disabled={busy} onClick={() => change(r, { status: "approved" }, "Review approved")}>Approve</button>}

@@ -1,3 +1,5 @@
+/* Hallmark v2.0.0. Genre: atmospheric. Theme: custom. Idea: the burger under a glass dome, in red light.
+   Redesign: full look, content and wiring kept. Glass and near-black are the owner's brief. */
 /* One set of tokens for the shop and the dashboard. */
 @font-face {
   font-family: "Archivo";
@@ -21,24 +23,42 @@
 @theme {
   --font-sans: "Archivo", system-ui, sans-serif;
 
-  --color-ink: #17120e;
-  --color-ink-2: #211a15;
-  --color-ink-3: #33291f;
-  --color-cream: #f4eada;
-  --color-cream-2: #e8dac3;
-  --color-paper: #fcf8f0;
-  --color-tomato: #c92f16;
-  --color-tomato-deep: #a5230f;
-  --color-cheddar: #eda22a;
-  --color-herb: #3f6d33;
-  --color-plum: #6b2a4c;
-  --color-steel: #35607d;
+  /* Four weights: reading, labels, emphasis, display */
+  --font-weight-normal: 420;
+  --font-weight-medium: 600;
+  --font-weight-bold: 720;
+  --font-weight-black: 880;
+
+  /* Black, red and the warm white of a lit kitchen */
+  --color-ground: #0a0506;
+  --color-deep: #050203;
+  --color-raised: #190d10;
+  --color-fg: #f6efe9;
+  --color-red: #d0111f;
+  --color-red-deep: #8f0a15;
+  --color-red-lit: #ff5257; /* red as text on black */
+  --color-glint: #ffeeea; /* light caught on an edge of glass */
+  --color-smoke: #0c0507; /* the tint inside the glass */
+  --color-quiet: #a89a96;
+  --color-good: #67b36c;
+  --color-wait: #e6a23c;
+  --color-bad-ground: #3a0a10;
+  --color-bad-text: #ffc9c6;
+  --color-good-ground: #10281a;
+  --color-good-text: #c4ecc7;
+  --color-wait-ground: #33230a;
+  --color-wait-text: #ffe0a6;
 
   --radius-control: 3px;
   --radius-panel: 6px;
-  --shadow-lift: 0 1px 2px rgb(23 18 14 / 0.06), 0 12px 32px -12px rgb(23 18 14 / 0.22);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.5), 0 24px 60px -24px rgb(0 0 0 / 0.9);
   --ease-press: cubic-bezier(0.2, 0.9, 0.25, 1);
   --ease-cut: cubic-bezier(0.76, 0, 0.18, 1);
+}
+
+/* On paper everything is ink on white */
+@media print {
+  :root { --color-ground: #fff; --color-deep: #fff; --color-raised: #fff; --color-fg: #111; --color-red-lit: #8f0a15; --color-glint: #111; --color-smoke: #fff; }
 }
 
 :root {
@@ -54,4 +74,4 @@
 @media (max-width: 767px) {
   :root { --bar: 3.75rem; }
 }
-:root:has([data-notice]) { --head: calc(var(--bar) + 2.15rem); }
+:root:has([data-notice]) { --head: calc(var(--bar) + 2.25rem); }

@@ -22,7 +22,7 @@ export default function Orders() {
   const flip = () => { localStorage.setItem("order-sound", sound ? "off" : "on"); setSound(!sound); };
   return (
     <>
-      <Head title="Orders"><button type="button" className="btn btn-line" aria-pressed={sound} onClick={flip}>{sound ? <Bell size={17} /> : <BellOff size={17} />}{sound ? "Sound on" : "Sound off"}</button></Head>
+      <Head title="Orders"><button type="button" className="btn btn-line" aria-pressed={sound} onClick={flip}>{sound ? <Bell size={16} /> : <BellOff size={16} />}{sound ? "Sound on" : "Sound off"}</button></Head>
       <div className="adm-tabs mb-3" role="group" aria-label="Status">{STATES.map(([v, l]) => <button key={v} type="button" aria-pressed={get("status") === v} onClick={() => set("status", v)}>{l}</button>)}</div>
       <div className="mb-4 grid grid-cols-2 gap-2 lg:grid-cols-[1fr_10rem_10rem_10rem_10rem]">
         <input type="search" className="input col-span-2 lg:col-span-1" placeholder="Number, name, phone or email" aria-label="Search orders" defaultValue={get("q")} onChange={(e) => set("q", e.target.value)} />

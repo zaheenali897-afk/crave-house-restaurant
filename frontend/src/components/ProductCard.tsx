@@ -13,7 +13,7 @@ import css from "./ProductCard.module.css";
 export function AddButton({ product, wide }: { product: Card; wide?: boolean }) {
   const change = useCartChange();
   const [error, setError] = useState("");
-  if (!product.orderable) return <span className="text-[0.9375rem] font-semibold opacity-65">Sold out</span>;
+  if (!product.orderable) return <span className="text-[0.9375rem] font-medium opacity-65">Sold out</span>;
   const act = async () => {
     if (product.has_options) return openQuickView(product.slug);
     try {
@@ -27,7 +27,7 @@ export function AddButton({ product, wide }: { product: Card; wide?: boolean }) 
     <>
       {wide
         ? <button type="button" className="btn btn-sm" onClick={act} disabled={change.isPending} aria-label={label}>{product.has_options ? "Choose" : "Add"}</button>
-        : <button type="button" className={css.add} onClick={act} disabled={change.isPending} aria-label={label}><Plus size={22} strokeWidth={2.4} /></button>}
+        : <button type="button" className={`${css.add} glass`} onClick={act} disabled={change.isPending} aria-label={label}><Plus size={20} strokeWidth={2.4} /></button>}
       {error && <p role="alert" className="field-error">{error}</p>}
     </>
   );
@@ -42,11 +42,11 @@ export function ProductCard({ product, sizes, className = "", tall }: { product:
         {product.label && <span className={css.label}>{product.label}</span>}
         <div className={css.action}><AddButton product={product} /></div>
       </div>
-      <div className="mt-3.5 grid justify-items-start gap-1">
+      <div className="mt-4 grid justify-items-start gap-1">
         <h3 className="display display-sm"><Link to={`/menu/${product.slug}`} className={css.cover}>{product.name}</Link></h3>
         <Price now={product.from_price} was={product.compare_price} from={product.has_range} className="text-lg" />
       </div>
-      {product.summary && <p className="muted mt-1.5 text-[0.9688rem] leading-snug">{product.summary}</p>}
+      {product.summary && <p className="muted mt-2 text-[0.9688rem] leading-snug">{product.summary}</p>}
     </article>
   );
 }

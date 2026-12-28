@@ -125,6 +125,16 @@ class ProductAdminTests(ShopTestCase):
 
 
 class ContentAdminTests(ShopTestCase):
+    def test_the_film_switch_is_on_until_someone_turns_it_off(self):
+        staff = self.client_for("manager")
+        hero = {"kind": "hero", "content": {"headline": "Hello"}}
+        made = staff.post("/api/admin/sections/", hero)
+        self.assertEqual(made.status_code, 201, made.data)
+        self.assertIs(made.data["content"]["film"], True)
+        url = f"/api/admin/sections/{made.data['id']}/"
+        self.assertIs(staff.patch(url, {"content": {"headline": "Hello", "film": False}}).data["content"]["film"], False)
+        self.assertEqual(staff.patch(url, {"content": {"headline": "Hello", "film": "maybe"}}).status_code, 400)
+
     def test_sections_change_the_homepage(self):
         staff = self.client_for("manager")
         a = staff.post("/api/admin/sections/", {"kind": "delivery", "content": {"title": "How it works", "steps": [{"title": "Pick"}]}}).data

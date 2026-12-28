@@ -87,19 +87,19 @@ export default function Admin() {
   return (
     <div className="adm lg:pl-60" onClickCapture={guard}>
       <header className="adm-top adm-side sticky top-0 z-30 flex h-14 items-center justify-between px-4 lg:hidden">
-        <span className="flex items-center gap-2.5 font-bold"><Symbol className="h-5 text-[#f0623f]" />{site.site_name}</span>
-        <button type="button" className="icon-btn" aria-expanded={open} aria-controls="adm-side" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X size={21} /> : <Menu size={21} />}</button>
+        <span className="flex items-center gap-3 font-bold"><Symbol className="h-5 text-red-lit" />{site.site_name}</span>
+        <button type="button" className="icon-btn" aria-expanded={open} aria-controls="adm-side" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
       </header>
-      {open && <div className="fixed inset-0 z-30 bg-ink/60 lg:hidden" onClick={() => setOpen(false)} />}
+      {open && <div className="fixed inset-0 z-30 bg-fg/60 lg:hidden" onClick={() => setOpen(false)} />}
       <aside id="adm-side" className={`adm-side fixed inset-y-0 left-0 z-40 flex w-60 flex-col overflow-y-auto transition-[translate,visibility] duration-200 lg:visible lg:translate-x-0 ${open ? "" : "invisible -translate-x-full"}`}>
-        <Link to="/admin" className="flex items-center gap-2.5 px-5 pt-5 pb-4 text-[1.0625rem] font-[850] tracking-[-0.03em]" style={{ fontStretch: "112%" }}><Symbol className="h-6 text-[#f0623f]" />{site.site_name}</Link>
+        <Link to="/admin" className="flex items-center gap-3 px-5 pt-5 pb-4 text-[1.0625rem] font-black tracking-[-0.03em]" style={{ fontStretch: "112%" }}><Symbol className="h-6 text-red-lit" />{site.site_name}</Link>
         <nav className="adm-nav grid gap-4 px-3" aria-label="Dashboard">
-          {groups.map((group, i) => <ul key={i} className="grid gap-0.5">{group.map(({ to, label, icon: Icon, count, end }) => <li key={to}><NavLink to={to} end={end}><Icon size={18} strokeWidth={1.9} />{label}{count && !!queue?.[count] && <span className="adm-count" aria-label={`${queue[count]} waiting`}>{queue[count]}</span>}</NavLink></li>)}</ul>)}
+          {groups.map((group, i) => <ul key={i} className="grid gap-0.5">{group.map(({ to, label, icon: Icon, count, end }) => <li key={to}><NavLink to={to} end={end}><Icon size={20} strokeWidth={1.9} />{label}{count && !!queue?.[count] && <span className="adm-count" aria-label={`${queue[count]} waiting`}>{queue[count]}</span>}</NavLink></li>)}</ul>)}
         </nav>
-        <div className="adm-nav mt-auto grid gap-0.5 border-t border-cream/12 px-3 py-3">
-          {user.role === "owner" && <NavLink to="/admin/settings"><Settings size={18} strokeWidth={1.9} />Settings</NavLink>}
-          <a href="/" target="_blank" rel="noreferrer"><ArrowUpRight size={18} strokeWidth={1.9} />View site</a>
-          <button type="button" onClick={leave} className="flex min-h-[2.6rem] items-center gap-3 rounded-control px-[0.8rem] font-medium text-cream/75 hover:bg-cream/7 hover:text-cream"><LogOut size={18} strokeWidth={1.9} />Sign out<span className="ml-auto max-w-20 truncate text-sm opacity-70">{user.name.split(" ")[0]}</span></button>
+        <div className="adm-nav mt-auto grid gap-0.5 border-t border-fg/12 px-3 py-3">
+          {user.role === "owner" && <NavLink to="/admin/settings"><Settings size={20} strokeWidth={1.9} />Settings</NavLink>}
+          <a href="/" target="_blank" rel="noreferrer"><ArrowUpRight size={20} strokeWidth={1.9} />View site</a>
+          <button type="button" onClick={leave} className="flex min-h-[2.6rem] items-center gap-3 rounded-control px-[0.8rem] font-medium text-fg/75 hover:bg-ground/7 hover:text-fg"><LogOut size={20} strokeWidth={1.9} />Sign out<span className="ml-auto max-w-20 truncate text-sm opacity-70">{user.name.split(" ")[0]}</span></button>
         </div>
       </aside>
       <main className="mx-auto max-w-[88rem] px-4 py-7 sm:px-7 lg:px-9 lg:py-9">

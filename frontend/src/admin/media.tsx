@@ -1,5 +1,5 @@
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
-import { ImagePlus, Trash2, Upload, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ImagePlus, Trash2, Upload, X } from "lucide-react";
 import { useRef, useState, type DragEvent } from "react";
 import { Dialog } from "@/components/Dialog";
 import { Input } from "@/components/Form";
@@ -38,8 +38,8 @@ function DropZone({ onFiles, busy }: { onFiles: (files: FileList) => void; busy:
   const drop = (e: DragEvent) => { e.preventDefault(); setOver(false); if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files); };
   return (
     <button type="button" onClick={() => input.current?.click()} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop} disabled={busy > 0}
-      className={`flex w-full items-center justify-center gap-3 rounded-control border-2 border-dashed px-4 py-5 font-medium transition-colors ${over ? "border-tomato bg-tomato/8" : "border-ink/25 hover:border-ink/50"}`}>
-      <Upload size={19} /> {busy ? `Uploading, ${busy} to go` : <span>Drop pictures here or <span className="link">choose files</span></span>}
+      className={`flex w-full items-center justify-center gap-3 rounded-control border-2 border-dashed px-4 py-5 font-medium transition-colors ${over ? "border-red bg-red/8" : "border-fg/25 hover:border-fg/50"}`}>
+      <Upload size={20} /> {busy ? `Uploading, ${busy} to go` : <span>Drop pictures here or <span className="link">choose files</span></span>}
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden onChange={(e) => { if (e.target.files?.length) onFiles(e.target.files); e.target.value = ""; }} />
     </button>
   );
@@ -67,7 +67,7 @@ export function MediaPicker({ open, onClose, onPick, many }: { open: boolean; on
         {lib.data && !lib.data.count && <Nothing>No pictures found.</Nothing>}
         <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-6">
           {lib.data?.results.map((a) => { const at = picked.findIndex((x) => x.id === a.id); return (
-            <li key={a.id}><button type="button" onClick={() => choose(a)} aria-pressed={at >= 0} aria-label={a.title} title={a.title} className={`relative block w-full bg-cream-2 ${at >= 0 ? "outline-3 outline-tomato" : "hover:opacity-85"}`}>
+            <li key={a.id}><button type="button" onClick={() => choose(a)} aria-pressed={at >= 0} aria-label={a.title} title={a.title} className={`relative block w-full bg-raised ${at >= 0 ? "outline-3 outline-red" : "hover:opacity-85"}`}>
               <Picture image={a} alt="" sizes="150px" className="aspect-square w-full object-contain" />{at >= 0 && <span className="adm-count absolute top-1 right-1">{at + 1}</span>}
             </button></li>
           ); })}
@@ -84,8 +84,8 @@ export function ImageField({ label, value, onChange, help, error, wrap = "" }: {
     <div className={`field ${wrap}`}>
       <span className="field-label">{label}</span>
       <div className="flex items-center gap-3">
-        <button type="button" onClick={() => setOpen(true)} className="grid h-24 w-24 flex-none place-items-center overflow-hidden rounded-control bg-cream-2 hover:opacity-85" aria-label={value ? `Change ${label.toLowerCase()}` : `Choose ${label.toLowerCase()}`}>
-          {value ? <Picture image={value} alt="" sizes="96px" className="h-full w-full object-contain" /> : <ImagePlus size={22} className="opacity-60" />}
+        <button type="button" onClick={() => setOpen(true)} className="grid h-24 w-24 flex-none place-items-center overflow-hidden rounded-control bg-raised hover:opacity-85" aria-label={value ? `Change ${label.toLowerCase()}` : `Choose ${label.toLowerCase()}`}>
+          {value ? <Picture image={value} alt="" sizes="96px" className="h-full w-full object-contain" /> : <ImagePlus size={20} className="opacity-60" />}
         </button>
         <div className="grid justify-items-start gap-1"><button type="button" className="link py-1 font-medium" onClick={() => setOpen(true)}>{value ? "Change" : "Choose a picture"}</button>{value && <button type="button" className="link py-1" onClick={() => onChange(null)}>Remove</button>}</div>
       </div>
@@ -106,11 +106,11 @@ export function GalleryField({ value, onChange }: { value: Image[]; onChange: (i
       <ul className="flex flex-wrap gap-3">
         {value.map((image, i) => (
           <li key={image.id} draggable onDragStart={() => setHeld(i)} onDragOver={(e) => e.preventDefault()} onDrop={() => { if (held !== null) move(held, i); setHeld(null); }} className={`w-28 ${held === i ? "opacity-40" : ""}`}>
-            <div className="relative cursor-grab bg-cream-2"><Picture image={image} alt={image.alt} sizes="112px" className="pointer-events-none aspect-square w-full object-cover" /><button type="button" className="icon-btn absolute top-1 right-1 !h-8 !w-8 !bg-paper" onClick={() => onChange(value.filter((x) => x.id !== image.id))} aria-label="Remove picture"><X size={15} /></button></div>
-            <div className="flex justify-between"><button type="button" className="px-2 py-1.5 disabled:opacity-30" disabled={i === 0} onClick={() => move(i, i - 1)} aria-label="Move earlier">←</button><button type="button" className="px-2 py-1.5 disabled:opacity-30" disabled={i === value.length - 1} onClick={() => move(i, i + 1)} aria-label="Move later">→</button></div>
+            <div className="relative cursor-grab bg-raised"><Picture image={image} alt={image.alt} sizes="112px" className="pointer-events-none aspect-square w-full object-cover" /><button type="button" className="icon-btn absolute top-1 right-1 !h-8 !w-8 !bg-raised" onClick={() => onChange(value.filter((x) => x.id !== image.id))} aria-label="Remove picture"><X size={16} /></button></div>
+            <div className="flex justify-between"><button type="button" className="px-2 py-2 disabled:opacity-30" disabled={i === 0} onClick={() => move(i, i - 1)} aria-label="Move earlier"><ArrowLeft size={16} /></button><button type="button" className="px-2 py-2 disabled:opacity-30" disabled={i === value.length - 1} onClick={() => move(i, i + 1)} aria-label="Move later"><ArrowRight size={16} /></button></div>
           </li>
         ))}
-        <li><button type="button" onClick={() => setOpen(true)} className="grid h-28 w-28 place-items-center rounded-control border-2 border-dashed border-ink/25 font-medium hover:border-ink/50"><span className="grid justify-items-center gap-1"><ImagePlus size={20} />Add</span></button></li>
+        <li><button type="button" onClick={() => setOpen(true)} className="grid h-28 w-28 place-items-center rounded-control border-2 border-dashed border-fg/25 font-medium hover:border-fg/50"><span className="grid justify-items-center gap-1"><ImagePlus size={20} />Add</span></button></li>
       </ul>
       <MediaPicker many open={open} onClose={() => setOpen(false)} onPick={(added) => onChange([...value, ...added.filter((a) => !value.some((v) => v.id === a.id))].slice(0, 20))} />
     </div>
@@ -127,7 +127,7 @@ export default function MediaPage() {
       <div className="mb-4 grid gap-3 lg:grid-cols-[1fr_20rem]"><DropZone busy={busy} onFiles={upload} /><input type="search" className="input self-center" placeholder="Search pictures" aria-label="Search pictures" value={lib.q} onChange={(e) => lib.setQ(e.target.value)} /></div>
       {lib.error ? <Problem error={lib.error} retry={lib.refetch} /> : !lib.data ? <Wait /> : (
         <div className="adm-panel"><ul className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-4 xl:grid-cols-6">
-          {lib.data.results.map((a) => <li key={a.id}><button type="button" className="block w-full text-left" onClick={() => setEditing(a)}><Picture image={a} alt="" sizes="220px" className="aspect-square w-full bg-cream-2 object-contain" /><span className="mt-1.5 block truncate font-medium">{a.title}</span><span className="muted block text-sm">{a.width} × {a.height}</span></button></li>)}
+          {lib.data.results.map((a) => <li key={a.id}><button type="button" className="block w-full text-left" onClick={() => setEditing(a)}><Picture image={a} alt="" sizes="220px" className="aspect-square w-full bg-raised object-contain" /><span className="mt-2 block truncate font-medium">{a.title}</span><span className="muted block text-sm">{a.width} × {a.height}</span></button></li>)}
         </ul>{!lib.data.count && <Nothing>No pictures here yet.</Nothing>}<Pager page={lib.data} set={lib.setPage} /></div>
       )}
       <Dialog open={!!editing} onClose={() => setEditing(null)} title="Picture" width="44rem">{editing && <EditAsset asset={editing} done={() => setEditing(null)} />}</Dialog>
@@ -140,7 +140,7 @@ function EditAsset({ asset, done }: { asset: Asset; done: () => void }) {
   const form = useForm({ title: asset.title, alt: asset.alt, credit: asset.credit }, async (v) => { if (await act(() => patch(`admin/media/${asset.id}/`, v), "Picture saved")) done(); });
   return (
     <form onSubmit={form.submit} className="grid gap-5 p-6 sm:grid-cols-[14rem_1fr]">
-      <Picture image={asset} alt="" sizes="224px" className="w-full self-start bg-cream-2" />
+      <Picture image={asset} alt="" sizes="224px" className="w-full self-start bg-raised" />
       <div className="grid content-start gap-4">
         <Input label="Name" required {...form.bind("title")} /><Input label="Description" help="Read aloud to people who cannot see the picture, and by search engines." {...form.bind("alt")} /><Input label="Credit" optional help="Photographer or source, for your own records." {...form.bind("credit")} />
         <div className="flex justify-between"><button className="btn" disabled={busy}>Save</button><button type="button" className="btn btn-line" onClick={() => setAsk(true)}><Trash2 size={16} />Delete</button></div>

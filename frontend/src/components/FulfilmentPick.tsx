@@ -9,9 +9,9 @@ export function FulfilmentPick({ value }: { value: Fulfilment }) {
   return (
     <fieldset>
       <legend className="sr-only">Delivery or pickup</legend>
-      <div className="grid auto-cols-fr grid-flow-col rounded-control bg-ink/8 p-1">
+      <div className="grid auto-cols-fr grid-flow-col rounded-control bg-fg/8 p-1">
         {options.map(([key, label, , minutes]) => (
-          <label key={key} className={`grid place-items-center rounded-control px-3 py-2.5 text-center transition-colors has-focus-visible:outline-3 has-focus-visible:outline-cheddar ${value === key ? "bg-ink text-cream" : ""}`}>
+          <label key={key} className={`grid place-items-center rounded-control px-3 py-3 text-center transition-colors has-focus-visible:outline-3 has-focus-visible:outline-fg ${value === key ? "bg-fg text-ground" : ""}`}>
             <input type="radio" name="fulfilment" className="sr-only" checked={value === key} onChange={() => setFulfilment(key)} />
             <span className="font-bold">{label}</span><span className="text-sm opacity-75">about {minutes} min</span>
           </label>

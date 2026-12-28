@@ -32,7 +32,7 @@ export function App() {
   const { pathname } = useLocation();
   const failure = (!session.data && session.error) || (!site.data && site.error);
   if (failure) return <Failed error={failure} retry={() => { session.refetch(); site.refetch(); }} />;
-  if (!session.data || !site.data) return <div className="min-h-screen bg-ink" role="status" aria-label="Loading" />;
+  if (!session.data || !site.data) return <div className="min-h-screen bg-deep" role="status" aria-label="Loading" />;
 
   const user = session.data.user;
   const isTeam = !!user && user.role !== "customer";

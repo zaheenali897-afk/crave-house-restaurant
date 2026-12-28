@@ -33,7 +33,7 @@ function Content({ product }: { product: Product }) {
         </div>
         <SizePicker product={product} buy={buy} />
         <AddonPicker product={product} buy={buy} />
-        <div className="sticky -bottom-6 -mx-6 -mb-6 bg-paper px-6 pt-3 pb-6 md:-bottom-8 md:-mx-8 md:-mb-8 md:px-8 md:pb-7"><BuyBar product={product} buy={buy} /></div>
+        <div className="sticky -bottom-6 -mx-6 -mb-6 bg-raised px-6 pt-3 pb-6 md:-bottom-8 md:-mx-8 md:-mb-8 md:px-8 md:pb-7"><BuyBar product={product} buy={buy} /></div>
       </div>
     </div>
   );

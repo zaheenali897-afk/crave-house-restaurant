@@ -15,7 +15,7 @@ export function Footer() {
     });
   }, [site.site_name]);
   return (
-    <footer ref={ref} className="overflow-clip bg-ink text-cream">
+    <footer ref={ref} className="overflow-clip bg-deep text-fg">
       <div className="wrap grid gap-12 pt-20 pb-14 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           {site.footer_text && <p className="display display-md max-w-md">{site.footer_text}</p>}
@@ -28,7 +28,7 @@ export function Footer() {
           {restaurant.phone && <a className={css.link} href={`tel:${restaurant.phone.replace(/[^\d+]/g, "")}`}>{restaurant.phone}</a>}
           {restaurant.whatsapp && <a className={css.link} href={`https://wa.me/${restaurant.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">WhatsApp</a>}
           {restaurant.email && <a className={css.link} href={`mailto:${restaurant.email}`}>{restaurant.email}</a>}
-          {restaurant.address && <span className="py-1.5">{restaurant.address}{restaurant.city && `, ${restaurant.city}`}</span>}
+          {restaurant.address && <span className="py-2">{restaurant.address}{restaurant.city && `, ${restaurant.city}`}</span>}
           {social.map(([name, url]) => <a key={name} className={css.link} href={url} target="_blank" rel="noreferrer">{name}</a>)}
         </address>
       </div>

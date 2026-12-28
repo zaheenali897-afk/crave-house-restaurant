@@ -1,21 +1,20 @@
 @layer base {
-  html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; background: var(--color-ink); }
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; background: var(--color-ground); overflow-x: clip; }
   html.lenis { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-stopped { overflow: clip; }
   body {
     margin: 0;
-    background: var(--color-cream);
-    color: var(--color-ink);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.55;
-    font-weight: 420;
+    font-weight: var(--font-weight-normal);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
-  ::selection { background: var(--color-tomato); color: var(--color-cream); }
-  :focus-visible { outline: 3px solid var(--color-cheddar); outline-offset: 3px; }
+  ::selection { background: var(--color-red); color: var(--color-fg); }
+  :focus-visible { outline: 3px solid var(--color-fg); outline-offset: 3px; }
   button, a, summary, label, select { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   img { display: block; max-width: 100%; height: auto; }
@@ -25,16 +24,37 @@
 
 @layer components {
   /* Display type is one voice at three widths: wide for headings, normal for reading, narrow for figures. */
-  .display { font-weight: 880; font-stretch: 118%; letter-spacing: -0.035em; line-height: 0.94; }
+  .display { font-weight: var(--font-weight-black); font-stretch: 118%; letter-spacing: -0.035em; line-height: 0.94; }
   .display-xl { font-size: clamp(2.75rem, 8.2vw, 9.25rem); }
   .display-lg { font-size: clamp(2.3rem, 5.6vw, 6rem); }
   .display-md { font-size: clamp(1.7rem, 3vw, 3rem); letter-spacing: -0.028em; line-height: 1; }
   .display-sm { font-size: clamp(1.2rem, 1.6vw, 1.5rem); letter-spacing: -0.02em; line-height: 1.12; }
-  .figure { font-weight: 800; font-stretch: 88%; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.01em; }
+  .figure { font-weight: var(--font-weight-bold); font-stretch: 88%; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.01em; }
   .wrap { width: 100%; padding-inline: var(--gutter); }
   .measure { max-width: 34rem; }
   .muted { color: color-mix(in srgb, currentColor 68%, transparent); }
   .rule { border-color: color-mix(in srgb, currentColor 18%, transparent); }
+
+  /* Smoked glass. It only reads as glass with something behind it: the red room, a photograph, the page. */
+  .glass {
+    background: linear-gradient(140deg, color-mix(in srgb, var(--color-glint) 13%, transparent), color-mix(in srgb, var(--color-glint) 4.5%, transparent) 42%, color-mix(in srgb, var(--color-red-lit) 9%, transparent)), color-mix(in srgb, var(--color-smoke) 50%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    backdrop-filter: blur(22px) saturate(1.5);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-glint) 34%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--color-glint) 12%, transparent);
+  }
+  /* The same glass, darker, for long reading over a busy page */
+  .glass-dark {
+    background: linear-gradient(140deg, color-mix(in srgb, var(--color-glint) 8%, transparent), color-mix(in srgb, var(--color-glint) 2%, transparent) 42%, color-mix(in srgb, var(--color-red-lit) 7%, transparent)), color-mix(in srgb, var(--color-smoke) 78%, transparent);
+    -webkit-backdrop-filter: blur(28px) saturate(1.5);
+    backdrop-filter: blur(28px) saturate(1.5);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-glint) 30%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--color-glint) 12%, transparent);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass, .glass-dark { background: var(--color-raised); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass, .glass-dark { background: var(--color-raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
 
   /* Text that rises out of its own line */
   .rise { display: inline-block; overflow: clip; overflow-clip-margin: 0.06em; vertical-align: top; padding-block: 0.08em; margin-block: -0.08em; }

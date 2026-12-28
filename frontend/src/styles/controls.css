@@ -1,22 +1,22 @@
 @layer components {
   .btn {
-    --fill: var(--color-tomato);
-    --text: var(--color-paper);
-    --flood: var(--color-ink);
-    --flood-text: var(--color-cream);
+    --fill: var(--color-red);
+    --text: var(--color-fg);
+    --flood: var(--color-fg);
+    --flood-text: var(--color-ground);
     position: relative;
     isolation: isolate;
     overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6em;
+    gap: 0.5rem;
     min-height: 3.25rem;
-    padding: 0 1.6em;
+    padding: 0 1.5rem;
     border-radius: var(--radius-control);
     background: var(--fill);
     color: var(--text);
-    font-weight: 720;
+    font-weight: var(--font-weight-bold);
     font-stretch: 108%;
     font-size: 1rem;
     letter-spacing: -0.01em;
@@ -39,12 +39,11 @@
     .btn:not(:disabled):hover::before { transform: none; }
   }
   .btn:not(:disabled):active { scale: 0.985; }
-  .btn:disabled { opacity: 0.5; }
-  .btn-cream { --fill: var(--color-cream); --text: var(--color-ink); --flood: var(--color-ink); --flood-text: var(--color-cream); }
-  .btn-ink { --fill: var(--color-ink); --text: var(--color-cream); --flood: var(--color-tomato); --flood-text: var(--color-paper); }
-  .btn-line { --fill: transparent; --text: currentColor; --flood: var(--color-ink); --flood-text: var(--color-cream); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 45%, transparent); color: inherit; }
-  .btn-line-light { --fill: transparent; --text: var(--color-cream); --flood: var(--color-cream); --flood-text: var(--color-ink); box-shadow: inset 0 0 0 1.5px rgb(244 234 218 / 0.5); }
-  .btn-sm { min-height: 2.75rem; padding-inline: 1.1em; font-size: 0.9375rem; }
+  .btn:disabled { --fill: color-mix(in srgb, currentColor 16%, transparent); --text: currentColor; opacity: 0.62; }
+  .btn-light { --fill: var(--color-fg); --text: var(--color-ground); --flood: var(--color-deep); --flood-text: var(--color-fg); }
+  .btn-dark { --fill: var(--color-deep); --text: var(--color-fg); --flood: var(--color-fg); --flood-text: var(--color-ground); }
+  .btn-line { --fill: color-mix(in srgb, var(--color-glint) 6%, transparent); --text: currentColor; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 42%, transparent); color: inherit; }
+  .btn-sm { min-height: 2.75rem; padding-inline: 1rem; font-size: 0.9375rem; }
 
   .link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color var(--quick); }
   .link:hover { text-decoration-color: currentColor; }
@@ -52,40 +51,41 @@
   .icon-btn { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-control); transition: background var(--quick); }
   .icon-btn:hover { background: color-mix(in srgb, currentColor 11%, transparent); }
 
-  .field { display: grid; align-content: start; gap: 0.4rem; min-width: 0; }
-  .field-label { font-weight: 650; font-size: 0.9375rem; }
+  .field { display: grid; align-content: start; gap: 0.5rem; min-width: 0; }
+  .field-label { font-weight: var(--font-weight-medium); font-size: 0.9375rem; }
   .field-help { font-size: 0.875rem; opacity: 0.72; }
-  .field-error { font-size: 0.875rem; font-weight: 600; color: var(--color-tomato-deep); }
+  .field-error { font-size: 0.875rem; font-weight: var(--font-weight-medium); color: var(--color-red-lit); }
   .input {
     width: 100%;
-    min-height: 3.1rem;
-    padding: 0.7rem 0.9rem;
-    border: 1.5px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid color-mix(in srgb, var(--color-fg) 42%, transparent);
     border-radius: var(--radius-control);
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: color-mix(in srgb, var(--color-glint) 7%, transparent);
+    color: var(--color-fg);
     font-size: 1rem;
     line-height: 1.4;
     transition: border-color var(--quick), box-shadow var(--quick);
   }
-  .input::placeholder { color: color-mix(in srgb, var(--color-ink) 58%, transparent); }
-  .input:hover { border-color: color-mix(in srgb, var(--color-ink) 55%, transparent); }
-  .input:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-cheddar) 60%, transparent); }
-  .input[aria-invalid="true"] { border-color: var(--color-tomato); }
+  .input::placeholder { color: color-mix(in srgb, var(--color-fg) 58%, transparent); }
+  .input:hover { border-color: color-mix(in srgb, var(--color-fg) 70%, transparent); }
+  .input:focus { outline: none; border-color: var(--color-fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-red-lit) 55%, transparent); }
+  .input[aria-invalid="true"] { border-color: var(--color-red-lit); }
+  .input option { background: var(--color-raised); color: var(--color-fg); }
   textarea.input { min-height: 6rem; resize: vertical; }
   select.input {
     appearance: none;
-    padding-right: 2.4rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317120e' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23f6efe9' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.9rem center;
   }
-  .check { width: 1.25rem; height: 1.25rem; accent-color: var(--color-tomato); flex: none; }
+  .check { width: 1.25rem; height: 1.25rem; accent-color: var(--color-red); flex: none; }
 
-  .notice { padding: 0.8rem 1rem; border-radius: var(--radius-control); font-weight: 560; font-size: 0.9688rem; }
-  .notice-bad { background: #f7d9d0; color: #7a1a0a; }
-  .notice-good { background: #dbe7cf; color: #274a1e; }
-  .notice-warn { background: #f8e3b6; color: #5a3a05; }
+  .notice { padding: 0.75rem 1rem; border-radius: var(--radius-control); font-weight: var(--font-weight-medium); font-size: 0.9688rem; }
+  .notice-bad { background: var(--color-bad-ground); color: var(--color-bad-text); }
+  .notice-good { background: var(--color-good-ground); color: var(--color-good-text); }
+  .notice-warn { background: var(--color-wait-ground); color: var(--color-wait-text); }
 
   .skeleton { background: color-mix(in srgb, currentColor 9%, transparent); animation: breathe 1.4s ease-in-out infinite alternate; }
   @keyframes breathe { to { opacity: 0.45; } }

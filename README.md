@@ -22,7 +22,7 @@ frontend/src/
   home/ pages/ account/ components/ layout/    the shop
   admin/                                       the dashboard, loaded only by staff
 deploy/             systemd and nginx files for a VPS
-tools/              the Blender script that rendered the hero burger
+tools/              the Blender scripts that rendered the opening film, the backdrop and the burger layers
 Dockerfile  render.yaml  railway.json
 ```
 
@@ -189,6 +189,25 @@ An order becomes paid only when Stripe confirms it to the backend. Without a key
 ## Before you open
 
 The dashboard's overview lists what is missing. Replace the sample menu, prices and pictures: the photographs are temporary (sources in `backend/starter/CREDITS.txt`). Every picture and text on the homepage is under **Homepage** in the dashboard.
+
+## The look
+
+Black, red and smoked glass. Every colour is a token in `frontend/src/styles/tokens.css`; the glass itself is `.glass` and `.glass-dark` in `base.css`.
+
+The homepage opens with a rendered film of a burger under a glass dome, played by the scrollbar. The film is made of pictures, so it cannot be edited in the dashboard. To show your own burger instead, open **Homepage > Opening scene**, switch off **Play the glass dome film** and upload the burger and its layers.
+
+To render the film again (about an hour on four cores; Python 3.13):
+
+```bash
+pip install bpy==5.2.6 pillow
+python tools/render_film.py out/wide --shape wide --frames 80 --scale 90 --samples 14
+python tools/render_film.py out/tall --shape tall --frames 56 --samples 14
+python tools/pack_film.py out/wide frontend/src/home/film/wide
+python tools/pack_film.py out/tall frontend/src/home/film/tall
+python tools/render_backdrop.py backdrop.png --samples 32
+```
+
+The line drawing of the takeaway box uses the Hairline core (MIT, licence in `frontend/src/hairline/core`).
 
 ## Checks
 

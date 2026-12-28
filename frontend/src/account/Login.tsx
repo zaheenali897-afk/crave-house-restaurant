@@ -30,7 +30,7 @@ export default function Login() {
         <Input label="Password" type="password" autoComplete="current-password" required {...form.bind("password")} />
         <button className="btn" disabled={form.busy}>Sign in</button>
       </form>
-      <p className="flex flex-wrap justify-between gap-3"><Link to="/forgot-password" className="link py-1">Forgot your password?</Link><Link to={`/signup${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="link py-1 font-semibold">Create an account</Link></p>
+      <p className="flex flex-wrap justify-between gap-3"><Link to="/forgot-password" className="link py-1">Forgot your password?</Link><Link to={`/signup${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="link py-1 font-medium">Create an account</Link></p>
     </AuthShell>
   );
 }

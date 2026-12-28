@@ -29,7 +29,7 @@ export function Header() {
       const now = scrollY;
       // On the homepage the bar stays clear until the opening scene has ended.
       const scene = document.querySelector<HTMLElement>("[data-opening]");
-      setSolid(scene ? scene.dataset.tone === "light" || scene.getBoundingClientRect().bottom < 80 : now > 12);
+      setSolid(scene ? scene.getBoundingClientRect().bottom < 80 : now > 12);
       if (Math.abs(now - last) > 6) { setHidden(now > last && now > 400); last = now; }
     };
     read();
@@ -52,7 +52,7 @@ export function Header() {
         ? <p data-notice className={css.strip}>We are not taking orders right now. You can still look through the menu.</p>
         : strip && <p data-notice className={css.strip}>{strip.title}{strip.text && <span className="hidden font-normal sm:inline"> {strip.text}</span>} {strip.link && <Go to={strip.link} className="link">{strip.button_label || "See more"}</Go>}</p>}
       <div className={css.bar}>
-        <Link to="/" aria-label="Home" className="relative z-10"><Mark tone={(solid || !onHome) && !open ? "text-tomato" : ""} /></Link>
+        <Link to="/" aria-label="Home" className="relative z-10"><Mark tone={open || (onHome && !solid) ? "" : "text-red"} /></Link>
         <nav aria-label="Main" className={css.links} onMouseLeave={() => setHovered(null)}>
           {links.header.map((link) => (
             <span key={link.id} className="relative" onMouseEnter={() => setHovered(link.id)}>
@@ -62,9 +62,9 @@ export function Header() {
           ))}
         </nav>
         <div className="relative z-10 flex items-center gap-1">
-          <Link to={user ? "/account" : "/login"} className="icon-btn" aria-label={user ? "Your account" : "Sign in"}><UserRound size={22} /></Link>
+          <Link to={user ? "/account" : "/login"} className="icon-btn" aria-label={user ? "Your account" : "Sign in"}><UserRound size={20} /></Link>
           <button type="button" className={css.basket} onClick={openBasket} aria-label={`Basket, ${count} ${count === 1 ? "item" : "items"}`}>
-            <ShoppingBag size={21} />
+            <ShoppingBag size={20} />
             {count > 0 && <motion.span key={count} initial={{ scale: 1.5 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 18 }} className="figure text-lg leading-none">{count}</motion.span>}
           </button>
           <button type="button" className="icon-btn lg:!hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X size={24} /> : <MenuIcon size={24} />}</button>
@@ -74,7 +74,7 @@ export function Header() {
         <ul>
           {links.header.map((link, i) => <li key={link.id} style={{ "--i": i } as React.CSSProperties}><Go to={link.url} onClick={() => setOpen(false)}>{link.label}</Go></li>)}
         </ul>
-        <Link to="/menu" className="btn btn-cream w-full" onClick={() => setOpen(false)}>Order now</Link>
+        <Link to="/menu" className="btn btn-light w-full" onClick={() => setOpen(false)}>Order now</Link>
       </nav>
     </header>
   );

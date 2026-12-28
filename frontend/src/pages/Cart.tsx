@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { BurgerBox } from "@/components/BurgerBox";
 import { CartLines } from "@/components/CartLines";
 import { CouponBox } from "@/components/CouponBox";
 import { FulfilmentPick } from "@/components/FulfilmentPick";
@@ -20,13 +21,13 @@ export default function CartPage() {
   return (
     <div className="wrap pt-[calc(var(--head)+3rem)] pb-[var(--section)]">
       <Rise text={cart.lines.length ? "Your basket" : "Your basket is empty"} as="h1" className="display display-xl" now />
-      {!cart.lines.length ? <Link to="/menu" className="btn mt-9">Open the menu</Link> : (
+      {!cart.lines.length ? <><BurgerBox className="-ml-[20%] w-full max-w-lg sm:-ml-28" /><Link to="/menu" className="btn mt-4">Open the menu</Link></> : (
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
           <div>
             <CartLines cart={cart} roomy />
-            <Link to="/menu" className="link mt-6 inline-block py-2 font-semibold">Add something else</Link>
+            <Link to="/menu" className="link mt-6 inline-block py-2 font-medium">Add something else</Link>
           </div>
-          <aside className="grid h-fit gap-6 bg-paper p-6 sm:p-8 lg:sticky lg:top-24" aria-label="Summary">
+          <aside className="grid h-fit gap-6 glass p-6 sm:p-8 lg:sticky lg:top-24" aria-label="Summary">
             <FulfilmentPick value={cart.fulfilment} />
             <FreeDelivery cart={cart} />
             <CouponBox cart={cart} />
