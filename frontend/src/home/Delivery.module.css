@@ -1,0 +1,25 @@
+/* The scene fills the section and stands the box at the right, beside the words */
+.section { background: #000; }
+.stage { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
+.scene { position: absolute; inset: 0; }
+.stillBox, .canvas { position: absolute; inset: 0; }
+/* As large as the open box in the 3D scene; see "box" in live/delivery.ts */
+.stillBox { container-type: size; overflow: hidden; background: #000; }
+.still { position: absolute; left: 71%; top: 53%; translate: -50% -50%; width: min(103.1cqh, 58cqw); max-width: none; aspect-ratio: 1; }
+.stillBox:has(+ .canvas[data-on="true"]) { opacity: 0; }
+.canvas { opacity: 0; transition: opacity 400ms; }
+.canvas canvas { display: block; }
+.canvas[data-on="true"] { opacity: 1; }
+.words { position: relative; width: 47vw; padding-left: var(--gutter); padding-top: var(--head); pointer-events: none; }
+.words a { pointer-events: auto; }
+.facts { margin-top: clamp(1.5rem, 4svh, 3rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.figure { font-size: clamp(2.5rem, 5.2vw, 5.5rem); white-space: nowrap; }
+
+@media (max-aspect-ratio: 1/1) {
+  .stage { flex-direction: column; align-items: stretch; }
+  .words { order: -1; width: auto; padding: calc(var(--head) + 1rem) var(--gutter) 0; }
+  .scene { position: relative; inset: auto; flex: 1 1 21rem; }
+  .still { left: 53%; top: 50%; width: min(121.2cqh, 121.5cqw); }
+  .facts { margin-top: 1.25rem; gap: 1rem; }
+  .figure { font-size: clamp(2.25rem, 10vw, 5rem); }
+}

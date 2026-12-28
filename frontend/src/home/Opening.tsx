@@ -49,7 +49,7 @@ function Pictures({ section }: { section: HomeSection }) {
       const film = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
-          trigger: scope, start: "top top", end: () => `+=${innerHeight * (wide ? 4.2 : 3.4)}`, pin: true, scrub: wide ? 0.7 : 0.4,
+          trigger: scope, start: "top top", end: () => `+=${innerHeight * (wide ? 4.2 : 3.4)}`, pin: true, scrub: matchMedia("(pointer: fine)").matches ? true : 0.3,
           anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 10,
         },
       });
@@ -117,7 +117,7 @@ function Pictures({ section }: { section: HomeSection }) {
         <Copy content={c} main="btn btn-light" />
         {layers.length > 0 && (
           <ul className={css.labels}>
-            {layers.map((layer, i) => layer.name && <LayerLabel key={i} layer={layer} style={{ top: `${layer.anchor + layer.shift}%` }} />)}
+            {layers.map((layer, i) => layer.name && <LayerLabel key={i} layer={layer} index={i} style={{ top: `${layer.anchor + layer.shift}%` }} />)}
           </ul>
         )}
         <Info content={c} />

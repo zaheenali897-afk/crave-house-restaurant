@@ -19,7 +19,7 @@ export function ShopLayout() {
   }, [pathname, how]);
   useEffect(() => {
     // Late fonts change text heights, which moves every trigger below them.
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    document.fonts?.ready.then(() => ScrollTrigger.refresh(true));
   }, [pathname]);
   return (
     <>

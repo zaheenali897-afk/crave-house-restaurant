@@ -41,7 +41,7 @@
   .copy { gap: 1rem; font-size: 1.0625rem; max-width: 27rem; padding-right: var(--gutter); }
   .copy :global(.btn) { padding-inline: 1rem; }
   .labels { width: calc(var(--s) * 0.68); height: calc(var(--s) * 0.68); left: 35%; top: 41%; }
-  .labels li, .names li { left: 82%; }
+  .labels li { left: 82%; }
   .labels svg:first-child, .names svg:first-child { width: 5vw; }
   .labels [data-name], .names [data-name] { padding-inline: 0.5rem; }
   .labels strong, .names strong { font-size: 0.9375rem; font-stretch: 94%; }
@@ -55,20 +55,22 @@
 @media (max-height: 640px) and (min-width: 900px) { .info p { display: none; } }
 
 /* --- the glass dome film --- */
-.film { --iw: max(100vw, 100svh * 16 / 9); --ih: calc(var(--iw) * 9 / 16); }
-.still, .canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
-.canvas { opacity: 0; }
+.stillBox, .canvas { position: absolute; inset: 0; }
+/* The still is exactly where, and as large as, the first drawing of the 3D scene; see "start" in live/hero.ts */
+.stillBox { container-type: size; overflow: hidden; background: #000; }
+.still { position: absolute; left: 72%; top: 52%; translate: -50% -50%; width: min(98.1cqh, 59cqw); max-width: none; aspect-ratio: 1; }
+.stillBox:has(+ .canvas[data-on="true"]) { opacity: 0; transition: opacity 400ms; }
+.canvas { opacity: 0; transition: opacity 400ms; }
+.canvas canvas { display: block; }
 .canvas[data-on="true"] { opacity: 1; }
 /* The table fades into the page below it */
 .film .frame::after { content: ""; position: absolute; inset: auto 0 0; height: 16svh; background: linear-gradient(transparent, var(--color-ground)); pointer-events: none; }
 .film .headline { font-size: min(calc(43vw / (var(--len) * 0.66)), calc(56svh / (var(--lines) * 0.86))); top: calc(var(--head) + 5svh); }
-/* The same box the canvas draws the film into, so a name stays on its layer at any window size */
-.names { position: absolute; z-index: 3; left: 50%; top: 50%; width: var(--iw); height: var(--ih); translate: -50% -50%; pointer-events: none; }
-.names li { left: calc(var(--wx) * 100% + 0.75rem); top: calc(var(--wy) * 100%); }
+.names { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+.names li { left: 0.75rem; top: 0; }
 @media (max-aspect-ratio: 1/1) {
-  .film { --iw: max(100vw, 100svh * 0.6); --ih: calc(var(--iw) / 0.6); }
-  .still { object-position: 50% 50%; }
-  .names li { left: calc(var(--tx) * 100% + 0.5rem); top: calc(var(--ty) * 100%); }
+  .still { left: 50%; top: 51%; width: min(61.3cqh, 108.5cqw); }
+  .names li { left: 0.5rem; }
   .names svg:first-child { width: 5vw; }
   .names [data-name] { padding-inline: 0.5rem 0; }
   .names strong { font-size: clamp(0.9375rem, 2.6vw, 1.35rem); font-stretch: 94%; }
@@ -84,9 +86,12 @@
 .scene[data-calm="true"] .stage { top: 53svh; }
 .scene[data-calm="true"] .copyWrap { bottom: auto; top: 100svh; transform: translateY(calc(-100% - 2rem)); }
 .scene[data-calm="true"] :is(.labels, .names) { position: static; translate: none; width: auto; height: auto; padding: 4rem var(--gutter) 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.5rem; }
-.scene[data-calm="true"] :is(.labels, .names) li { visibility: visible; position: static; width: auto; height: auto; flex-direction: row; text-align: left; }
+.scene[data-calm="true"] :is(.labels, .names) li { visibility: visible; position: static; transform: none; width: auto; height: auto; flex-direction: row; text-align: left; }
 .scene[data-calm="true"] :is(.labels, .names) svg { display: none; }
 .scene[data-calm="true"] :is(.labels, .names) small { margin: 0; display: block; }
 .scene[data-calm="true"] :is(.labels, .names) [data-name] { padding: 0; white-space: normal; }
 .scene[data-calm="true"] .info { position: static; translate: none; width: auto; max-width: 34rem; padding: 0 var(--gutter) 5rem; }
 .scene[data-calm="true"] .info > * { visibility: visible; }
+
+/* No 3D on this device: the still stays, and there is nothing for the names to point at. */
+.film:not([data-calm="true"]) .frame:not(:has(.canvas[data-on="true"])) .names { opacity: 0; }

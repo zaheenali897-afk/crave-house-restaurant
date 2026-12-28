@@ -58,7 +58,7 @@ export default function Home() {
       }
       if (!changed) return;
       clearTimeout(timer);
-      timer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(true), 120);
     });
     const attach = () => page.current?.querySelectorAll(":scope > [data-block]").forEach((block) => watch.observe(block));
     attach();

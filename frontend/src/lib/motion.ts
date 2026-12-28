@@ -29,6 +29,40 @@ export function useMotion<T extends HTMLElement>(
   return ref;
 }
 
+/**
+ * Keeps a visitor at the same moment of a pinned scene when the window changes size. The length of a pinned scene follows
+ * the window, so the same number of pixels scrolled would otherwise land them somewhere else in it.
+ * memory outlives a rebuild of the scene (crossing a breakpoint); give each scene its own.
+ */
+export function keepPlace(scene: ScrollTrigger, memory: { at: number | null }) {
+  let timer = 0;
+  const track = () => { if (!timer) memory.at = scene.isActive ? scene.progress : null; };
+  const back = () => {
+    const at = memory.at;
+    if (at === null) return;
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      timer = 0;
+      const y = scene.start + at * (scene.end - scene.start);
+      if (Math.abs(y - scrollY) < 2) return;
+      if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else window.scrollTo({ top: y, behavior: "instant" });
+    }, 0);
+  };
+  let width = innerWidth, height = innerHeight;
+  const refreshed = () => { if (innerWidth !== width || innerHeight !== height) { width = innerWidth; height = innerHeight; back(); } };
+  const hold = () => { if (innerWidth !== width || innerHeight !== height) timer ||= window.setTimeout(() => { timer = 0; }, 600); };
+  addEventListener("resize", hold);
+  ScrollTrigger.addEventListener("refresh", refreshed);
+  gsap.ticker.add(track);
+  if (memory.at !== null) back();
+  return () => {
+    clearTimeout(timer);
+    removeEventListener("resize", hold);
+    ScrollTrigger.removeEventListener("refresh", refreshed);
+    gsap.ticker.remove(track);
+  };
+}
+
 /* One smooth scroller for the shop. Dialogs pause it, the dashboard never starts it. */
 let lenis: Lenis | null = null;
 let holds = 0;

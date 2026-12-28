@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowRight, Check, Copy } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router";
-import { BurgerBox, type BoxHandle } from "@/components/BurgerBox";
 import { Go } from "@/components/Go";
 import { Input } from "@/components/Form";
 import { Picture } from "@/components/Picture";
@@ -14,10 +13,12 @@ import { Stars } from "@/components/Stars";
 import { messageOf, post } from "@/lib/api";
 import { clock, DAYS, showDate } from "@/lib/format";
 import { gsap, MOVES, ScrollTrigger, useMotion, WIDE } from "@/lib/motion";
-import { categoriesQuery, useMoney, useSite } from "@/lib/queries";
+import { categoriesQuery, useSite } from "@/lib/queries";
 import type { Banner, Picture as Image, ProductCard as Card, Review } from "@/lib/types";
 import type { SectionProps } from "./Home";
 import css from "./sections.module.css";
+
+export { Delivery } from "./Delivery";
 
 /** Pictures open like a shutter and drift slower than the page. */
 function Reveal({ image, sizes, className = "", from = "bottom", drift = 6 }: { image: Image | null; sizes: string; className?: string; from?: "bottom" | "left"; drift?: number }) {
@@ -283,42 +284,6 @@ export function Reviews({ section }: SectionProps) {
           <footer className="mt-7 text-lg"><strong>{review.name}</strong><span className="muted">{review.product_name && `, on the ${review.product_name}`}{review.is_verified && ". Verified order"}</span></footer>
         </motion.blockquote>
       </AnimatePresence>
-    </section>
-  );
-}
-
-export function Delivery({ section }: SectionProps) {
-  const { delivery, restaurant } = useSite();
-  const money = useMoney();
-  // The lid lifts as the section arrives; after that it answers to the pointer.
-  const box = useRef<BoxHandle>(null);
-  const ref = useMotion<HTMLElement>((scope, media) => {
-    media.add(MOVES, () => {
-      ScrollTrigger.create({ trigger: scope.querySelector("[data-box]"), start: "top 92%", end: "center 52%", onUpdate: (self) => box.current?.rest(self.progress), onRefresh: (self) => box.current?.rest(self.progress) });
-    });
-  }, []);
-  const facts = [
-    delivery.delivery_enabled && ["Delivery", `${delivery.delivery_minutes} min`, Number(delivery.delivery_fee) > 0 ? `${money(delivery.delivery_fee)} fee${delivery.free_delivery_threshold ? `, free over ${money(delivery.free_delivery_threshold)}` : ""}` : "No delivery fee"],
-    delivery.pickup_enabled && ["Pickup", `${delivery.pickup_minutes} min`, "Collect at the counter, no fee"],
-  ].filter(Boolean) as string[][];
-  return (
-    <section ref={ref} className="bg-deep py-[var(--section)] text-fg">
-      <div className="wrap grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-        <div>
-          <Rise text={section.content.title} className="display display-lg" />
-          <div className="mt-12 grid gap-10 sm:grid-cols-2">
-            {facts.map(([name, figure, note]) => <div key={name}><p className="font-medium">{name}</p><p className="figure mt-1 text-[clamp(3rem,6vw,5.5rem)] leading-none">{figure}</p><p className="muted mt-3">{note}</p></div>)}
-          </div>
-          {(Number(delivery.minimum_order_amount) > 0 && delivery.delivery_enabled || delivery.area_note || delivery.cities.length > 0) && (
-            <p className="muted mt-8 max-w-md">{Number(delivery.minimum_order_amount) > 0 && delivery.delivery_enabled && `Delivery orders start at ${money(delivery.minimum_order_amount)}. `}{delivery.area_note || (delivery.cities.length > 0 && `We deliver in ${delivery.cities.join(", ")}.`)}</p>
-          )}
-          {restaurant.phone && <p className="mt-3">Order by phone: <a className="link font-medium" href={`tel:${restaurant.phone.replace(/[^\d+]/g, "")}`}>{restaurant.phone}</a></p>}
-        </div>
-        <div data-box className="-mx-4 lg:-my-12 lg:mx-0"><BurgerBox filled handle={box} label="Line drawing of a burger in an open takeaway box" className="mx-auto max-w-[44rem]" /></div>
-        <ol className="grid gap-x-10 lg:col-span-2 lg:mt-8 lg:grid-cols-3">
-          {(section.content.steps ?? []).map((s: { title: string; text: string }, i: number) => <li key={i} className="border-t rule py-6"><h3 className="display display-sm">{s.title}</h3>{s.text && <p className="muted mt-2 max-w-md">{s.text}</p>}</li>)}
-        </ol>
-      </div>
     </section>
   );
 }

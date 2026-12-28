@@ -46,8 +46,8 @@ export const Info = ({ content: c }: { content: Content }) => (
   </div>
 );
 
-export const LayerLabel = ({ layer, style }: { layer: Layer; style: CSSProperties }) => (
-  <li data-cam="label" style={style}>
+export const LayerLabel = ({ layer, index, style }: { layer: Layer; index: number; style?: CSSProperties }) => (
+  <li data-cam="label" data-index={index} style={style}>
     <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden><path d="M2 6H100" pathLength={1} vectorEffect="non-scaling-stroke" /></svg>
     <svg viewBox="0 0 10 10" aria-hidden className={css.dot}><circle cx="5" cy="5" r="4" /></svg>
     <span data-name><strong>{layer.name}</strong>{layer.note && <small>{layer.note}</small>}</span>

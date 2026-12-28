@@ -22,7 +22,7 @@ frontend/src/
   home/ pages/ account/ components/ layout/    the shop
   admin/                                       the dashboard, loaded only by staff
 deploy/             systemd and nginx files for a VPS
-tools/              the Blender scripts that rendered the opening film, the backdrop and the burger layers
+tools/              the Blender scripts that made the 3D food, the backdrop and the burger layers
 Dockerfile  render.yaml  railway.json
 ```
 
@@ -194,20 +194,23 @@ The dashboard's overview lists what is missing. Replace the sample menu, prices 
 
 Black, red and smoked glass. Every colour is a token in `frontend/src/styles/tokens.css`; the glass itself is `.glass` and `.glass-dark` in `base.css`.
 
-The homepage opens with a rendered film of a burger under a glass dome, played by the scrollbar. The film is made of pictures, so it cannot be edited in the dashboard. To show your own burger instead, open **Homepage > Opening scene**, switch off **Play the glass dome film** and upload the burger and its layers.
+The homepage opens with a burger under a glass dome, and the delivery section has a takeaway box that opens, whose burger rises out of it and is cut into an upper and a lower half. Both are drawn live in 3D with [Three.js](https://threejs.org) and follow the scrollbar, forwards and backwards. The food itself cannot be edited in the dashboard; every word, time and fee beside it can. To show your own burger at the top instead, open **Homepage > Opening scene**, switch off **Play the glass dome film** and upload the burger and its layers.
 
-To render the film again (about an hour on four cores; Python 3.13):
+- The code is in `frontend/src/home/live`. `hero.ts` and `delivery.ts` say what moves when, `kitchen.ts` holds the materials, `live.ts` draws.
+- Add `?speed` to the homepage address, as in `http://localhost:8000/?speed`, to see frames per second and drawing resolution on your machine.
+- A device without 3D, or one set to reduced motion, shows the stills in `live/stills`.
+
+To build the shapes and texture maps again (about an hour on four cores; Python 3.13, Node, and `ktx` from [KTX-Software](https://github.com/KhronosGroup/KTX-Software) on the PATH):
 
 ```bash
-pip install bpy==5.2.6 pillow
-python tools/render_film.py out/wide --shape wide --frames 80 --scale 90 --samples 14
-python tools/render_film.py out/tall --shape tall --frames 56 --samples 14
-python tools/pack_film.py out/wide frontend/src/home/film/wide
-python tools/pack_film.py out/tall frontend/src/home/film/tall
+pip install bpy==5.2.6
+python tools/bake.py out/baked
+npm install --no-save @gltf-transform/core @gltf-transform/functions @gltf-transform/extensions meshoptimizer
+node tools/simplify.mjs out/baked frontend/src/home/live/assets
 python tools/render_backdrop.py backdrop.png --samples 32
 ```
 
-The line drawing of the takeaway box uses the Hairline core (MIT, licence in `frontend/src/hairline/core`).
+The line drawing of the empty takeaway box, shown in an empty basket, uses the Hairline core (MIT, licence in `frontend/src/hairline/core`).
 
 ## Checks
 
