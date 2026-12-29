@@ -11,6 +11,7 @@ from .models import MediaAsset
 ALLOWED = {"JPEG", "PNG", "WEBP", "AVIF"}
 WIDTHS = (480, 960, 1600)
 MASTER_MAX = 2560
+BUCKET_FOLDER = "static"  # where the hand-uploaded starter pictures are
 MAX_PIXELS = 60_000_000
 
 
@@ -53,19 +54,19 @@ def _fit(image, width):
 def starter_asset(source, name, *, title="", alt="", credit=""):
     """Describes a picture whose WebP files are already in the bucket. Returns it unsaved."""
     width, height = _fit(_open(source), MASTER_MAX).size
-    variants = [{"w": w, "path": f"starter/{name}-{w}.webp"} for w in WIDTHS if w < width]
+    variants = [{"w": w, "path": f"{BUCKET_FOLDER}/{name}-{w}.webp"} for w in WIDTHS if w < width]
     return MediaAsset(
-        file=f"starter/{name}.webp", width=width, height=height, variants=variants, title=title, alt=alt, credit=credit
+        file=f"{BUCKET_FOLDER}/{name}.webp", width=width, height=height, variants=variants, title=title, alt=alt, credit=credit
     )
 
 
 def starter_files(source, name):
     """Yields (path, bytes) for every WebP file that starter_asset() points to."""
     master = _fit(_open(source), MASTER_MAX)
-    yield f"starter/{name}.webp", _encode(master, 86)
+    yield f"{BUCKET_FOLDER}/{name}.webp", _encode(master, 86)
     for w in WIDTHS:
         if w < master.width:
-            yield f"starter/{name}-{w}.webp", _encode(_fit(master, w), 80)
+            yield f"{BUCKET_FOLDER}/{name}-{w}.webp", _encode(_fit(master, w), 80)
 
 
 def create_asset(upload, *, title="", alt="", credit="", user=None):

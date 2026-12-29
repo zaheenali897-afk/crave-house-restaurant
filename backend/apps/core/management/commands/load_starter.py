@@ -27,7 +27,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--if-empty", action="store_true", help="Do nothing, without an error, when the shop has content.")
 
-        parser.add_argument("--uploaded", action="store_true", help="Use the starter folder already in the bucket.")
+        parser.add_argument("--uploaded", action="store_true", help="Use the static folder already in the bucket.")
         parser.add_argument("--export", metavar="FOLDER", help="Only write the WebP files to FOLDER, to upload by hand.")
 
     def handle(self, *args, **options):
@@ -88,7 +88,7 @@ class Command(BaseCommand):
         if missing:
             raise CommandError(
                 f"{len(missing)} of {len(paths)} pictures are not in the bucket, such as {', '.join(missing[:3])}. "
-                "Upload the starter folder first. Nothing was changed."
+                "Upload the static folder first. Nothing was changed."
             )
 
     @staticmethod
