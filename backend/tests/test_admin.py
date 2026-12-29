@@ -110,6 +110,13 @@ class ProductAdminTests(ShopTestCase):
         self.assertEqual(self.client.get(data["src"]).status_code, 200)
         self.assertEqual(self.client.get("/media/../config/settings/base.py").status_code, 400)
 
+    def test_without_bucket_keys_pictures_are_left_alone(self):
+        pk = self.upload().data["id"]
+        with self.settings(MEDIA_READ_ONLY=True):
+            for reply in (self.upload(), self.staff.delete(f"/api/admin/media/{pk}/")):
+                self.assertEqual((reply.status_code, reply.data["code"]), (400, "storage_read_only"), reply.data)
+        self.assertTrue(MediaAsset.objects.filter(pk=pk).exists())
+
     def test_pictures_in_use_are_kept(self):
         pk = self.upload().data["id"]
         self.staff.patch(f"/api/admin/products/{self.burger.pk}/", {"image": pk})

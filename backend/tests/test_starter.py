@@ -1,11 +1,15 @@
 """The starter menu must be complete, load once, and never invent activity."""
+import tempfile
 from io import StringIO
+from pathlib import Path
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.management import CommandError, call_command
 from django.test import TestCase
 
 from apps.catalog.models import Product
+from apps.core.models import MediaAsset
 from apps.orders.models import Order
 from apps.reviews.models import Review
 
@@ -43,3 +47,22 @@ class StarterContentTests(TestCase):
         self.assertIn("Nothing was changed", out.getvalue())
         self.assertEqual(Product.objects.count(), 28)
         self.assertEqual(Product.objects.get(slug="house-stack").name, "Renamed by the owner")
+
+
+class HandUploadedStarterTests(TestCase):
+    probe = "apps.core.management.commands.load_starter.Command.is_public"
+
+    def test_the_exported_files_are_the_ones_the_shop_asks_for(self):
+        with tempfile.TemporaryDirectory() as folder:
+            call_command("load_starter", "--export", folder, stdout=StringIO())
+            written = {str(p.relative_to(folder)) for p in Path(folder).rglob("*.webp")}
+        with patch(self.probe, side_effect=lambda path: path in written):
+            call_command("load_starter", "--uploaded", stdout=StringIO())
+        self.assertEqual(Product.objects.count(), 28)
+        asked = {p for a in MediaAsset.objects.all() for p in (a.file.name, *(v["path"] for v in a.variants))}
+        self.assertEqual(asked, written)
+
+    def test_a_missing_picture_changes_nothing(self):
+        with patch(self.probe, side_effect=lambda path: "tenders" not in path), self.assertRaises(CommandError):
+            call_command("load_starter", "--uploaded", stdout=StringIO())
+        self.assertEqual((Product.objects.count(), MediaAsset.objects.count()), (0, 0))

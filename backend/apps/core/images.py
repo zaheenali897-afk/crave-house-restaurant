@@ -50,6 +50,24 @@ def _fit(image, width):
     return image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS)
 
 
+def starter_asset(source, name, *, title="", alt="", credit=""):
+    """Describes a picture whose WebP files are already in the bucket. Returns it unsaved."""
+    width, height = _fit(_open(source), MASTER_MAX).size
+    variants = [{"w": w, "path": f"starter/{name}-{w}.webp"} for w in WIDTHS if w < width]
+    return MediaAsset(
+        file=f"starter/{name}.webp", width=width, height=height, variants=variants, title=title, alt=alt, credit=credit
+    )
+
+
+def starter_files(source, name):
+    """Yields (path, bytes) for every WebP file that starter_asset() points to."""
+    master = _fit(_open(source), MASTER_MAX)
+    yield f"starter/{name}.webp", _encode(master, 86)
+    for w in WIDTHS:
+        if w < master.width:
+            yield f"starter/{name}-{w}.webp", _encode(_fit(master, w), 80)
+
+
 def create_asset(upload, *, title="", alt="", credit="", user=None):
     if upload.size > settings.MAX_UPLOAD_MB * 1024 * 1024:
         raise BadImage(f"Keep pictures under {settings.MAX_UPLOAD_MB} MB.")

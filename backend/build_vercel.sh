@@ -10,5 +10,8 @@ if [ "$VERCEL_ENV" = production ]; then
   export DJANGO_SETTINGS_MODULE=config.settings.production
   python manage.py migrate --noinput
   # Vercel has no shell, so the first build can fill the empty shop and its bucket.
-  if [ "$LOAD_STARTER" = 1 ]; then python manage.py load_starter --if-empty; fi
+  case "$LOAD_STARTER" in
+    1) python manage.py load_starter --if-empty ;;
+    uploaded) python manage.py load_starter --if-empty --uploaded ;;
+  esac
 fi

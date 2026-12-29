@@ -97,6 +97,8 @@ STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
+# Without its keys a public bucket can still be shown, but the dashboard cannot add or delete pictures.
+MEDIA_READ_ONLY = ON_VERCEL and not (env("S3_ACCESS_KEY_ID") and env("S3_SECRET_ACCESS_KEY"))
 if env("S3_BUCKET"):
     SERVE_MEDIA = False
     STORAGES["default"] = {

@@ -22,7 +22,7 @@ if len(SECRET_KEY) < 40:
 if not env("DATABASE_URL"):
     raise ImproperlyConfigured("Set DATABASE_URL to your PostgreSQL connection string.")
 if ON_VERCEL:
-    _missing = [n for n in ("S3_BUCKET", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY") if not env(n)]
+    _missing = [n for n in ("S3_BUCKET", "S3_PUBLIC_DOMAIN") if not env(n)]
     if _missing:
         raise ImproperlyConfigured(f"Vercel keeps no uploaded files, so pictures need a bucket. Set {', '.join(_missing)}.")
 

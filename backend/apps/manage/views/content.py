@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import transaction
 from django.db.models import Q
 from rest_framework.parsers import MultiPartParser
@@ -64,7 +65,15 @@ class MediaViewSet(ManagedViewSet):
         q = self.request.query_params.get("q", "")
         return MediaAsset.objects.filter(Q(title__icontains=q) | Q(alt__icontains=q)) if q else MediaAsset.objects.all()
 
+    def check_writable(self):
+        if settings.MEDIA_READ_ONLY:
+            raise Problem(
+                "Pictures cannot be added or deleted yet. Add S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY to the site's settings first.",
+                "storage_read_only",
+            )
+
     def create(self, request, *args, **kwargs):
+        self.check_writable()
         upload = request.FILES.get("file")
         if not upload:
             raise Problem("Choose a picture to upload.")
@@ -77,6 +86,7 @@ class MediaViewSet(ManagedViewSet):
         return Response(MediaAssetSerializer(asset).data, status=201)
 
     def perform_destroy(self, instance):
+        self.check_writable()
         for section in HomepageSection.objects.all():
             if instance.pk in image_ids(section.content):
                 label = SECTION_TYPES[section.kind]["label"]
