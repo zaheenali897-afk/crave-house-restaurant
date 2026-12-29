@@ -7,5 +7,8 @@ rm -rf web
 cp -r ../frontend/dist web
 if [ "$VERCEL_ENV" = production ]; then
   # Stops here, naming what is missing, rather than replacing a working site with a broken one.
-  DJANGO_SETTINGS_MODULE=config.settings.production python manage.py migrate --noinput
+  export DJANGO_SETTINGS_MODULE=config.settings.production
+  python manage.py migrate --noinput
+  # Vercel has no shell, so the first build can fill the empty shop and its bucket.
+  if [ "$LOAD_STARTER" = 1 ]; then python manage.py load_starter --if-empty; fi
 fi

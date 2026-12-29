@@ -35,3 +35,11 @@ class StarterContentTests(TestCase):
         with self.assertRaises(CommandError):
             call_command("load_starter", stdout=StringIO(), stderr=StringIO())
         self.assertEqual(Product.objects.count(), 28)
+
+    def test_a_repeated_build_changes_nothing(self):
+        Product.objects.filter(slug="house-stack").update(name="Renamed by the owner")
+        out = StringIO()
+        call_command("load_starter", "--if-empty", stdout=out)
+        self.assertIn("Nothing was changed", out.getvalue())
+        self.assertEqual(Product.objects.count(), 28)
+        self.assertEqual(Product.objects.get(slug="house-stack").name, "Renamed by the owner")

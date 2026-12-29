@@ -20,8 +20,14 @@ FOLDER = Path(settings.BASE_DIR) / "starter"
 class Command(BaseCommand):
     help = "Loads the sample menu and homepage into an empty shop."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--if-empty", action="store_true", help="Do nothing, without an error, when the shop has content.")
+
     def handle(self, *args, **options):
         if Product.objects.exists() or HomepageSection.objects.exists():
+            if options["if_empty"]:
+                self.stdout.write("This shop already has content. Nothing was changed.")
+                return
             raise CommandError("This shop already has products or homepage sections. Nothing was changed.")
         self.assets = {}
         try:

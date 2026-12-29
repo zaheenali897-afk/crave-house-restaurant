@@ -129,7 +129,7 @@ One project serves the whole site. `backend/vercel.json` and `backend/build_verc
 1. Import the repository. Set **Root Directory** to `backend` and leave **Include files outside the root directory** on.
 2. Add these for Production: `DATABASE_URL`, `DJANGO_SECRET_KEY`, `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT_URL`, `S3_PUBLIC_DOMAIN`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` and `TRUSTED_PROXY_COUNT=1`. The build stops and names what is missing.
 3. Deploy. Every production build also runs the database migrations.
-4. Vercel has no shell. Put the same database and bucket values in `backend/.env` on your computer, then run `load_starter` and `createsuperuser` there.
+4. Vercel has no shell. Set `LOAD_STARTER=1` for the first build to load the sample menu and pictures; it never changes a shop that has content. For `createsuperuser`, put the same database and bucket values in `backend/.env` on your computer and run it there.
 5. After adding your own domain, set `SITE_URL` and redeploy.
 
 Uploads are limited to 4 MB here, because Vercel refuses larger requests. `regions` in `vercel.json` is Singapore; choose the one nearest your database.
